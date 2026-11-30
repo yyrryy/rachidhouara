@@ -2448,7 +2448,7 @@ def listreglementfc(request):
 def getclientbons(request):
     clientid=request.POST.get('clientid')
     print('>>>', clientid)
-    bons=Bonlivraison.objects.filter(client_id=clientid).order_by('date')[:50]
+    bons=Bonlivraison.objects.filter(client_id=clientid, ispaid=False).order_by('date')[:50]
     total=round(Bonlivraison.objects.filter(client_id=clientid).aggregate(Sum('total')).get('total__sum')or 0,  2)
     trs=''
     for i in bons:
