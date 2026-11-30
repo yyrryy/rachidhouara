@@ -121,69 +121,71 @@ margin: 0;
           <div class="col-5">
             <input type="text" class="searchbonlivraisoncreation{{livraison.id}}" placeholder="Search..." />
           </div>
-          <table class="table table-bordered text-center bonlivraisoncreation{{livraison.id}}" style="font-size: 12px;">
-            <thead style="background: orange; color:#091b27;">
+          <div style="height: 30vh; overflow-y: scroll; position: relative;">
+            <table class="table table-bordered text-center bonlivraisoncreation{{livraison.id}}" style="font-size: 12px;">
               <thead style="background: orange; color:#091b27;">
+                <thead style="background: orange; color:#091b27;">
+                  <tr>
+                      <td style="padding: 2px 0; font-size: 13px; width: 9%;">REF</td>
+                      <td style="padding: 2px 0; font-size: 13px;">Article</td>
+                      <td style="padding: 2px 0; font-size: 13px; width: 9%;">Dernier Pr.</td>
+                      <td style="padding: 2px 0; font-size: 13px;">Stock</td>
+                      <td style="padding: 2px 0; font-size: 13px; width: 9%;">Dernier Pr. cli</td>
+                      <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Quantité</td>
+                      <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Prix unit.</td>
+                      <td style="padding: 2px 0; font-size: 13px;width: 3%;" >Remise</td>
+                      <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Prix Net</td>
+                      <td style="padding: 2px 0; font-size: 13px;">Total</td>
+                  </tr>
+              </thead>
+              </thead>
+              <!-- <tfoot>
                 <tr>
-                    <td style="padding: 2px 0; font-size: 13px; width: 9%;">REF</td>
-                    <td style="padding: 2px 0; font-size: 13px;">Article</td>
-                    <td style="padding: 2px 0; font-size: 13px; width: 9%;">Dernier Pr.</td>
-                    <td style="padding: 2px 0; font-size: 13px;">Stock</td>
-                    <td style="padding: 2px 0; font-size: 13px; width: 9%;">Dernier Pr. cli</td>
-                    <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Quantité</td>
-                    <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Prix unit.</td>
-                    <td style="padding: 2px 0; font-size: 13px;width: 3%;" >Remise</td>
-                    <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Prix Net</td>
-                    <td style="padding: 2px 0; font-size: 13px;">Total</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td>TOTAL</td>
+                  <td class="totalbon" style="background: orange; color:#091b27;">
+                      0.00
+                  </td>
                 </tr>
-            </thead>
-            </thead>
-            <!-- <tfoot>
-              <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>TOTAL</td>
-                <td class="totalbon" style="background: orange; color:#091b27;">
-                    0.00
-                </td>
-              </tr>
-            </tfoot> -->
-            <tbody class="bonlivraisonbodyupdate{{livraison.id}}">
-              <!-- items of the bon -->
-              {% for i in items %}
-              <tr class="itemrow">
-                  <td class="ref" onclick="removelineupdatebl(event, '{{livraison.id}}', '{{i.product.id}}')">{{i.product.ref}}</td>
-                  <td class="name">{{i.product.name}}</td>
-                  <td>--</td>
-                  <td>{{i.product.stocktotal}}</td>
-                  <td class="clientprice">{{i.clientprice}}</td>
-                  <td><input type="number" class="calculate qty notemptylivraison{{livraison.id}}" onkeyup="calculatelivraison(event, '{{livraison.id}}')" name="qty" value="{{i.qty}}"></td>
-                  <td><input type="number" class="calculate price notemptylivraison{{livraison.id}}" onkeyup="calculatelivraison(event, '{{livraison.id}}')" name="price" value="{{i.price}}"></td>
-                  <td><input type="number" class="calculate remise notemptylivraison{{livraison.id}}" onkeyup="calculatelivraison(event, '{{livraison.id}}')" name="remise" value="{{i.remise}}"></td>
-                  <td class="netprice">{{i.product.prixnet}}</td>
-                  <td class="total">{{i.total}}</td>
-                  <input type="hidden" name="productid" value="{{i.product.id}}">
+              </tfoot> -->
+              <tbody class="bonlivraisonbodyupdate{{livraison.id}}">
+                <!-- items of the bon -->
+                {% for i in items %}
+                <tr class="itemrow">
+                    <td class="ref" onclick="removelineupdatebl(event, '{{livraison.id}}', '{{i.product.id}}')">{{i.product.ref}}</td>
+                    <td class="name">{{i.product.name}}</td>
+                    <td>--</td>
+                    <td>{{i.product.stocktotal}}</td>
+                    <td class="clientprice">{{i.clientprice}}</td>
+                    <td><input type="number" class="calculate qty notemptylivraison{{livraison.id}}" onkeyup="calculatelivraison(event, '{{livraison.id}}')" name="qty" value="{{i.qty}}"></td>
+                    <td><input type="number" class="calculate price notemptylivraison{{livraison.id}}" onkeyup="calculatelivraison(event, '{{livraison.id}}')" name="price" value="{{i.price}}"></td>
+                    <td><input type="number" class="calculate remise notemptylivraison{{livraison.id}}" onkeyup="calculatelivraison(event, '{{livraison.id}}')" name="remise" value="{{i.remise}}"></td>
+                    <td class="netprice">{{i.product.prixnet}}</td>
+                    <td class="total">{{i.total}}</td>
+                    <input type="hidden" name="productid" value="{{i.product.id}}">
 
-            {% endfor %}
-            </tbody>
-          </table>
-          <div class="d-flex justify-content-between bg-white" style="position: sticky; bottom: 0;">
-              <button class="btn btn-success submitbonlivraison{{livraison.id}}">
-                    Valider
-              </button>
-              <div>
-                <b class="totalbonlivraison{{livraison.id}} totalbonlivraison totalbon text-danger border p-2" style="color: #dc3545 !important;">
-                  {{livraison.total}}
-                </b>
-                <button class="btn btn-danger" onclick="deletetab(event, 'modifierlivraison{{livraison.id}}')">
-                  Fermer
+              {% endfor %}
+              </tbody>
+            </table>
+            <div class="d-flex justify-content-between bg-white" style="position: sticky; bottom: 0;">
+                <button class="btn btn-success submitbonlivraison{{livraison.id}}">
+                      Valider
                 </button>
-              </div>
+                <div>
+                  <b class="totalbonlivraison{{livraison.id}} totalbonlivraison totalbon text-danger border p-2" style="color: #dc3545 !important;">
+                    {{livraison.total}}
+                  </b>
+                  <button class="btn btn-danger" onclick="deletetab(event, 'modifierlivraison{{livraison.id}}')">
+                    Fermer
+                  </button>
+                </div>
+            </div>
           </div>
         </div>
     </div>
