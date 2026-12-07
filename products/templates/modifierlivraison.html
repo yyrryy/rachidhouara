@@ -21,7 +21,10 @@ padding: 0;
 margin: 0;
 }
 </style>
-<div class="text-white rounded h3 text-center" style="background: #1a6a9b;">
+<div class="d-flex text-white rounded h3 text-center" style="background: #1a6a9b;">
+  <button class="btn" onclick="createtab('bonl{{order.id}}listbons', 'List bon livraison', '/products/listbonlivraison')">
+    <i class="bi bi-arrow-left"></i>Liste des bons
+  </button>
   <div>
     {{title}}
   </div>
@@ -33,15 +36,15 @@ margin: 0;
 {%else%}
 <div class="">
        <div class="bg-white rounded shadow p-2 mb-3 data d-flex justify-content-between">
-          <div class="col-5">
-              <div class="mb-2">
+          <div class="col-5 row">
+              <div class="mb-2 col-6">
                 <small>Client: {{livraison.client.name}} </small>
 
                   <select name="client" id="" style="width:100%;" class="select2 clientselectlivraison{{livraison.id}} form-select notemptylivraison{{livraison.id}}">
 
                   </select>
               </div>
-              <div class="mb-2">
+              <div class="mb-2 col-6">
                   <small>Representant:</small>
                   <select name="representant" id="" style="width:100%;" class="select2 repsselectslivraison{{livraison.id}} form-select notemptylivraison{{livraison.id}}">
                       <option value="{{livraison.salseman.id}}">{{livraison.salseman.name}}</option>
@@ -50,16 +53,16 @@ margin: 0;
                       {% endfor %}
                   </select>
               </div>
-              <div class="mb-2">
+              <div class="mb-2 col-3">
                 <small>Date:</small>
 
                   <input type="date" class="form-control datebonlivraison{{livraison.id}}" name="datebonlivraison{{livraison.id}}" value="{{livraison.date|date:'Y-m-d'}}" placeholder="Date bon">
               </div>
-              <div class="mb-2">
+              <div class="mb-2 col-3">
                 <small>N° Bon:</small>
                   <input type="text" class="form-control ordernolivraison{{livraison.id}}" name="ordernolivraison{{livraison.id}}" value="{{livraison.bon_no}}">
               </div>
-              <div class="mb-2">
+              <div class="mb-2 col-3">
                 <small>Transport:</small>
 
                   <input placeholder="transport" type="text" class="form-control transportlivraison{{livraison.id}}" name="transportlivraison{{livraison.id}}" value="{{livraison.modlvrsn}}">
@@ -430,7 +433,20 @@ margin: 0;
           }
 
           var $container = $(
-            `<strong style="color:${repo.stock>0?"blue":"red"};">${repo.text}</div>`
+            `<div class="row">
+              <div class="col-10">
+                <strong style="color:${repo.stock>0?"blue":"red"};">${repo.text}</strong>
+                <div class="col-12">
+                  Pr achat: ${repo.buyprice}
+                </div>
+              </div>
+              <div class="col-2">
+                <img src="${repo.image}" style="width:100%;">
+                <div class="col-12">
+                  Marque: ${repo.mark}
+                </div>
+              </div>
+            </div>`
             );
 
 

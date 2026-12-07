@@ -48,6 +48,9 @@
             <td class="d-flex">
               <button class="btn btn-sm btn-info" onclick="makedelivered('{{order.id}}', event)"></button>
               <button class="btn btn-sm bi bi-download" onclick="printlivraison('{{order.id}}')"></button>
+              <button class="btn btn-sm btn-warning" onclick="createtab('modifierlivraison{{order.id}}', 'Modifier bon livraison {{order.bon_no}}', '/products/modifierlivraison/{{order.id}}')">
+                <i class="bi bi-eye"></i>
+              </button>
             </td>
           </tr>
 {% endfor %}

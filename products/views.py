@@ -1256,7 +1256,7 @@ def addclient(request):
     })
     
 def getclientdata(request):
-    id=request.POST.get('id')
+    id=request.GET.get('id')
     client=Client.objects.get(pk=id)
     return JsonResponse({
         'personalname':client.clientname,
@@ -1272,6 +1272,7 @@ def getclientdata(request):
         'region':client.region,
         'ice':client.ice,
         'rep':client.represent_id,
+        'sold':float(client.mehtodsoldbl)
     })
 
 
@@ -4111,7 +4112,14 @@ def searchproduct(request):
             'id':f'{i.ref}§{i.name}§{i.buyprice}§{i.stocktotal}§{i.stockfacture}§{i.id}§{i.sellprice}§{i.remise}§{i.prixnet}§{i.representprice}',
             'text':f'{i.ref.upper()} - {i.name.upper()}',
             'stock':i.stocktotal,
-            'stockfacture':i.stockfacture
+            'stockfacture':i.stockfacture,
+            'image':i.image.url if i.image else '',
+            'buyprice':i.buyprice,
+            'sellprice':i.sellprice,
+            'remise':i.remise,
+            'prixnet':i.prixnet,
+            'mark':i.mark.name if i.mark else '',
+            'category':i.category.name if i.category else '',
         })
     return JsonResponse({'results': results})
 
@@ -11939,7 +11947,7 @@ def updateiscontrebon(request):
         'success':True
         })
 def getcontrenonpaid(request):
-    bons = Bonlivraison.objects.filter(iscontre=True, ispaid=False, total__gt=0).order_by('-date')
+    bons = Bonlivraison.objects.filter(ispaid=False).order_by('-date')
 
 
     return JsonResponse({

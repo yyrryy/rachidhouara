@@ -1,43 +1,267 @@
 
 <style>
-    .autocomplete {
-  position: relative;
-  width: 300px; /* Adjust as needed */
+.bonlivraison-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #203447, #2b3e50);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(32, 52, 71, .15);
 }
-
-#search-input {
-  width: 100%;
-  padding: 10px;
+.bonlivraison-titlebar h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
-
-#suggestion-list {
-  position: absolute;
-  list-style: none;
-  background-color: white;
-  border: 1px solid #ccc;
-  max-height: 200px;
-  overflow-y: auto;
-  width: 100%;
+.bonlivraison-titlebar p {
+  margin: .2rem 0 0;
+  color: rgba(255,255,255,.72);
+  font-size: .85rem;
+}
+.bonlivraison-titlebar .btn {
+  min-width: 40px;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 9px;
+  color: #fff;
+  font-size: 1.1rem;
+}
+.bonlivraison-shell {
+  color: #263746;
+}
+.bonlivraison-shell .data,
+.bonlivraison-shell .tableholder {
+  border: 1px solid #e4e9ef;
+  border-radius: 14px !important;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(32, 52, 71, .07) !important;
+}
+.bonlivraison-shell .data {
+  display: grid !important;
+  grid-template-columns: minmax(250px, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 1.25rem;
+  margin-bottom: 1rem !important;
+  padding: 1.25rem !important;
+}
+.bonlivraison-shell .data > .col-5,
+.bonlivraison-shell .data > .productsholder {
+  width: auto;
+  max-width: none;
   padding: 0;
+}
+.bonlivraison-shell .clientselectblholder,
+.bonlivraison-shell .cerpselectholder {
+  padding: .8rem;
+  border: 1px solid #e7ebf0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+.bonlivraison-shell .clientselectblholder small,
+.bonlivraison-shell .cerpselectholder small,
+.bonlivraison-shell .field-label {
+  display: block;
+  margin-bottom: .35rem;
+  color: #526579;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.bonlivraison-shell .oldbonswarning {
+  margin-bottom: .6rem;
+  border-radius: 8px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.bonlivraison-shell .data .form-control,
+.bonlivraison-shell .data select:not(.select2-hidden-accessible) {
+  min-height: 42px;
+  border: 1px solid #d8e0e8;
+  border-radius: 8px;
+  background-color: #fff;
+}
+.bonlivraison-shell .iscontreselect {
+  width: 100%;
+  min-height: 42px;
+  padding: .45rem .75rem;
+  border: 1px solid #d8e0e8;
+  border-radius: 8px;
+  color: #263746;
+  background: #fff;
+}
+.bonlivraison-shell .productsholder:not(.d-none) {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
   margin: 0;
 }
+.bonlivraison-shell .productsholder > .col-12 {
+  grid-column: 1 / -1;
+  width: auto;
+  padding: 0;
+}
+.bonlivraison-shell .productsholder > .col-3 {
+  width: auto;
+  max-width: none;
+  padding: 0;
+}
+.bonlivraison-shell .productsholder .btn {
+  width: 100%;
+  min-height: 42px;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--darkblue);
+  color: #fff;
+  font-weight: 700;
+}
+.bonlivraison-shell .addstock,
+.bonlivraison-shell .addstockfacture,
+.bonlivraison-shell .addclientprice {
+  min-height: 1rem;
+  padding: .2rem .15rem 0;
+  font-size: .75rem;
+}
+.bonlivraison-shell .tableholder {
+  padding: 1rem !important;
+  overflow: hidden;
+}
+.bonlivraison-shell .bl-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .8rem;
+}
+.bonlivraison-shell .bl-table-toolbar h3 {
+  margin: 0;
+  color: #263746;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.bonlivraison-shell .searchbonlivraisoncreation {
+  width: min(100%, 300px);
+  min-height: 40px;
+  padding: .5rem .75rem;
+  border: 1px solid #d8e0e8;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+.bonlivraison-shell .bl-table-scroll {
+  max-height: min(52vh, 620px);
+  overflow: auto;
+  border: 1px solid #e4e9ef;
+  border-radius: 10px;
+}
+.bonlivraison-shell .bonlivraisoncreation {
+  min-width: 900px;
+  margin: 0;
+}
+.bonlivraison-shell .bonlivraisoncreation thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #edf2f7 !important;
+  color: #2b3e50 !important;
+}
+.bonlivraison-shell .bonlivraisoncreation th {
+  border-color: #dce3ea;
+  padding: .65rem .35rem !important;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+.bonlivraison-shell .bonlivraisoncreation tbody td {
+  padding: .45rem .35rem !important;
+  vertical-align: middle;
+}
+.bonlivraison-shell .bonlivraisoncreation tbody tr:hover {
+  background: #f7f9fc;
+}
+.bonlivraison-shell .bonlivraisoncreation input {
+  min-width: 58px;
+  min-height: 34px;
+  border: 1px solid #d8e0e8;
+  border-radius: 6px;
+  text-align: center;
+}
+.bonlivraison-shell .bonlivraisoncreation .name {
+  min-width: 170px;
+}
+.bonlivraison-shell .bl-totalbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  align-items: center;
+  margin: .8rem -1rem -1rem;
+  padding: .85rem 1rem;
+  border-top: 1px solid #e4e9ef;
+  background: rgba(255,255,255,.97) !important;
+}
+.bonlivraison-shell .submitbonlivraison {
+  min-width: 155px;
+  padding: .65rem 1rem;
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-weight: 700;
+}
+.bonlivraison-shell .totalbonlivraison {
+  display: inline-block;
+  padding: .45rem .8rem;
+  border-radius: 8px;
+  background: #fff4e8;
+  color: #a74b0b !important;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 900px) {
+  .bonlivraison-shell .data {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .bonlivraison-titlebar {
+    padding: .8rem;
+  }
+  .bonlivraison-titlebar h2 {
+    font-size: 1rem;
+  }
+  .bonlivraison-shell .data,
+  .bonlivraison-shell .tableholder {
+    padding: .8rem !important;
+  }
+  .bonlivraison-shell .productsholder:not(.d-none) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bonlivraison-shell .bl-table-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .bonlivraison-shell .searchbonlivraisoncreation {
+    width: 100%;
+  }
+  .bonlivraison-shell .submitbonlivraison {
+    min-width: 0;
+  }
+}
 </style>
-<div class="text-white rounded h3 d-flex align-items-center justify-content-between bg-darkblue">
-  <button class="btn bg-orange" style="border:1px solid var(--orange);" onclick="deletetab('')">x</button>
-  <div>
-    {{title}}
+<div class="bonlivraison-titlebar text-center">
+  <!-- <button class="btn bg-orange" aria-label="Fermer" onclick="deletetab('')">×</button> -->
+  <div class="flex-grow-1">
+    <h2>{{title}}</h2>
   </div>
-  <button class="btn bg-orange" style="border:1px solid var(--orange);" onclick="forceupdatetab()">↻</button>
+  <!-- <button class="btn bg-orange" aria-label="Actualiser" onclick="forceupdatetab()">↻</button> -->
 </div>
-  <div class="">
+  <div class="bonlivraison-shell">
          <div class="bg-white rounded shadow p-2 mb-3 data d-flex justify-content-between">
-            <div class="col-5">
-                <div class="mb-2 clientselectblholder">
-                    <div class="alert alert-danger p-2 d-none oldbonswarning">
-                      CLIENT ANCIEN BONS/FACTURE
+            <div class="col-5 row">
+                <div class="mb-2 clientselectblholder col-6">
+                    <div class="alert alert-danger p-2 oldbonswarning">
+                      Sold : <b class="soldclient"></b>
                     </div>
-                    <small>Clients:
-                    </small>
+                    <small>Client</small>
                     <!-- <button type="button" name="button" class="btn bg-darkblue text-white" onclick="refreshselectclient(event)">↻</button> -->
 
                     <select name="client" id="" style="width:100%;" class="select2 clientselectbl form-select notemptylivraison select2client">
@@ -47,8 +271,8 @@
                         {% endfor %} -->
                     </select>
                 </div>
-                <div class="mb-2 cerpselectholder">
-                    <small>Representant:</small> <strong class="text-danger repblname"></strong>
+                <div class="mb-2 cerpselectholder col-6">
+                    <small>Représentant</small> <strong class="text-danger repblname"></strong>
                     <select name="representant" id="" style="width:100%;" class="select2 repsselectsbl form-select notemptylivraison">
                         <option value="">---</option>
                         {% for i in commercials %}
@@ -56,16 +280,16 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="mb-2">
+                <div class="mb-2 col-4">
+                    <label class="field-label">Date</label>
                     <input type="date" class="form-control datebonbl" name="datebon" placeholder="Date bon">
                 </div>
-                <div class="mb-2">
-                  <input placeholder="transport" type="text" class="form-control transport" name="transport">
+                <div class="mb-2 col-4">
+                  <label class="field-label" for="bonlivraison-transport">Transport</label>
+                  <input id="bonlivraison-transport" placeholder="Frais ou mode de transport" type="text" class="form-control transport" name="transport">
                 </div>
-                <div class="mb-2">
-                    <input type="text" class="form-control note" name="note" placeholder="Note">
-                </div>
-                <div class="mb-2">
+                <div class="mb-2 col-4">
+                    <label class="field-label">Mode de règlement</label>
                     <select class="iscontreselect" name="">
                       <option value="Simple">Simple</option>
                       <option value="Espece">Espece</option>
@@ -73,34 +297,38 @@
                       <option value="Traite">Traite</option>
                     </select>
                 </div>
+                <div class="mb-2">
+                    <label class="field-label" for="bonlivraison-note">Note</label>
+                    <input id="bonlivraison-note" type="text" class="form-control note" name="note" placeholder="Ajouter une note">
+                </div>
+                
             </div>
 
             <div class="col-7 row productsholder d-none">
               <div class="col-12">
-
+                <label class="field-label" for="productsselect2">Ajouter un article</label>
                 <select class="resultsholderbonlivraison mb-2 form-select " style="width: 100%;" id="productsselect2">
 
                 </select>
               </div>
               <div class="col-3">
+                <label class="field-label">Quantité</label>
                 <input type="number" class="form-control" placeholder="Quantité" name="addqty">
                 <div class="addstock text-danger"></div>
                 <div class="addstockfacture text-danger mt-2"></div>
               </div>
               <div class="col-3">
+                <label class="field-label">Prix unitaire</label>
                 <input type="number" class="form-control" placeholder="Prix" name="addprice">
                 <div class="addclientprice text-danger"></div>
               </div>
               <div class="col-3">
+                <label class="field-label">Remise (%)</label>
                 <input type="number" class="form-control" placeholder="Remise" name="addremise">
               </div>
               <div class="col-3">
-                <button class="btn" onclick="addrowbonlivraison(event)" style="border: 4px solid;
-                border-color: var(--darkblue);
-                border-radius: 10px;
-                height: 36px;
-                text-align: center;
-                background: #00800024;">Valider</button>
+                <label class="field-label">&nbsp;</label>
+                <button class="btn" onclick="addrowbonlivraison(event)">Ajouter</button>
               </div>
               <input hidden readonly type="text" name="addname" class="form-control">
             </div>
@@ -118,29 +346,24 @@
                   </small>
                   <input type="text" name="ref" class="form-control searchref">
               </div> -->
-              <div class="d-flex justify-content-between">
-
-                  <div class="mb-3 col-5">
-
-                </div>
-
+            <div class="bl-table-toolbar">
+              <h3>Articles du bon</h3>
+              <input type="text" class="searchbonlivraisoncreation" placeholder="Rechercher dans les articles…" aria-label="Rechercher dans les articles">
             </div>
-            <div class="col-5">
-              <input type="text" class="searchbonlivraisoncreation" placeholder="Search..." />
-            </div>
+            <div class="bl-table-scroll">
             <table class="table table-bordered text-center bonlivraisoncreation">
-              <thead style="background: orange; color:#091b27;">
+              <thead>
                   <tr>
-                      <td style="padding: 2px 0; font-size: 13px; width: 9%;">REF</td>
-                      <td style="padding: 2px 0; font-size: 13px;">Article</td>
-                      <td style="padding: 2px 0; font-size: 13px; width: 9%;">Dernier Pr.</td>
-                      <td style="padding: 2px 0; font-size: 13px;">Stock</td>
-                      <td style="padding: 2px 0; font-size: 13px; width: 9%;">Dernier Pr. cli</td>
-                      <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Quantité</td>
-                      <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Prix unit.</td>
-                      <td style="padding: 2px 0; font-size: 13px;width: 3%;" >Remise</td>
-                      <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Prix Net</td>
-                      <td style="padding: 2px 0; font-size: 13px;">Total</td>
+                      <th style="width: 9%;">Réf.</th>
+                      <th>Article</th>
+                      <th style="width: 9%;">Dernier prix</th>
+                      <th>Stock</th>
+                      <th style="width: 9%;">Dernier prix client</th>
+                      <th style="width: 6%;">Qté</th>
+                      <th style="width: 6%;">Prix unit.</th>
+                      <th style="width: 5%;">Remise</th>
+                      <th style="width: 8%;">Prix net</th>
+                      <th>Total</th>
                   </tr>
               </thead>
               <!-- <tfoot>
@@ -162,9 +385,10 @@
 
               </tbody>
             </table>
-            <div class="d-flex justify-content-between bg-white" style="position: sticky; bottom: 0;">
-                <button class="btn btn-success submitbonlivraison" style="border-radius: 10px;">
-                      Valider
+            </div>
+            <div class="d-flex justify-content-between bg-white bl-totalbar">
+                <button class="btn btn-success submitbonlivraison">
+                      Valider le bon
                 </button>
                 <b class="totalbon text-danger totalbonlivraison">
                   0.00
@@ -445,7 +669,20 @@
           }
 
           var $container = $(
-            `<strong style="color:${repo.stock>0?"blue":"red"};">${repo.text}</div>`
+            `<div class="row">
+              <div class="col-10">
+                <strong style="color:${repo.stock>0?"blue":"red"};">${repo.text}</strong>
+                <div class="col-12">
+                  Pr achat: ${repo.buyprice}
+                </div>
+              </div>
+              <div class="col-2">
+                <img src="${repo.image}" style="width:100%;">
+                <div class="col-12">
+                  Marque: ${repo.mark}
+                </div>
+              </div>
+            </div>`
             );
 
 
@@ -468,15 +705,9 @@
           $('.repsselectsbl').val(data.id).trigger('change')
         })
         console.log('check for old unpaid bons')
-        $.get('/products/checkoldunpaidbons', {"clientid":$(this).val()}, (data)=>{
-          if (data.exist){
-            $('.oldbonswarning').removeClass('d-none')
-          }else{
-            $('.oldbonswarning').addClass('d-none')
-          }
+        $.get('/products/getclientdata', {"id":$(this).val()}, (data)=>{
+          $('.soldclient').text(data.sold)
         })
-        parentdiv.find('.productsholder').addClass('d-none')
-        return
       }else{
         parentdiv.find('.productsholder').removeClass('d-none')
         console.log('check for old unpaid bons')
