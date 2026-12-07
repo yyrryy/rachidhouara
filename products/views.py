@@ -55,7 +55,7 @@ def getproductsbycategory(request):
     }
 
     return JsonResponse({
-        'data':render(request, 'product_search.html', ctx).content.decode('utf-8'),
+        'data':render(request, 'stocktrs.html', ctx).content.decode('utf-8'),
         'stocktotal':products.aggregate(Sum('stocktotal'))['stocktotal__sum'] or 0,
         'stockfacture':products.aggregate(Sum('stockfacture'))['stockfacture__sum'] or 0,
     })

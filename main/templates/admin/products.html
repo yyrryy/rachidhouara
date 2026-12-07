@@ -126,7 +126,7 @@
               {% for i in products %}
                 <!--
                 -->
-                <tr ondblclick="createtab('addpdct{{i.id}}', 'Produit {{i.ref}}', '/products/viewoneproduct/{{i.id}}')"
+                <tr ondblclick="openwindow('addpdct{{i.id}}', 'Produit {{i.ref}}', '/products/viewoneproduct/{{i.id}}')"
                 style="background:{% if not i.isactive %}#f3d6d694;{% endif %}"
                 data-product-id="{{ i.id }}" class="product-row ">
                     <td style="padding: 5px; font-weight: bold;" class="pe-2">
