@@ -5943,7 +5943,7 @@ def searchproductsforstock(request):
         '''
         print('>> facturesection', facture)
         return JsonResponse({
-            'trs':render(request, 'product_search.html', {'products':products, 'facture':facture, 'loadmore':True, 'facturesection':facture}).content.decode('utf-8'),
+            'trs':render(request, 'stocktrs.html', {'products':products, 'facture':facture, 'loadmore':True, 'facturesection':facture}).content.decode('utf-8'),
             'stocktotal':Produit.objects.all().aggregate(Sum('stocktotal'))['stocktotal__sum']or 0,
             'stockfacture':Produit.objects.all().aggregate(Sum('stockfacture'))['stockfacture__sum']or 0,
         })
@@ -6060,7 +6060,7 @@ def searchproductsforstock(request):
                   <td style="padding: 5px; font-weight: bold;" class="text-danger"><span class="percentage invisible"> {round(i.getpercentage(), 2)}</span></td>
         '''
     return JsonResponse({
-        'trs':render(request, 'product_search.html', {'products':products, 'facture':facture, 'loadmore':True, 'facturesection':facture}).content.decode('utf-8'),
+        'trs':render(request, 'stocktrs.html', {'products':products, 'facture':facture, 'loadmore':True, 'facturesection':facture}).content.decode('utf-8'),
         #'stocktotal':Produit.objects.filter(q_objects).aggregate(Sum('stocktotal'))['stocktotal__sum']or 0,
         #'stockfacture':Produit.objects.filter(q_objects).aggregate(Sum('stockfacture'))['stockfacture__sum']or 0,
     })
@@ -6370,7 +6370,7 @@ def loadstock(request):
                 """
 
             return JsonResponse({
-                'trs':render(request, 'product_search.html', {'products':products, 'facture':facture, 'loadmore':True}).content.decode('utf-8'),
+                'trs':render(request, 'stocktrs.html', {'products':products, 'facture':facture, 'loadmore':True}).content.decode('utf-8'),
                 'has_more': len(products) == per_page
             })
         products = Produit.objects.all()[start:end]
@@ -6438,7 +6438,7 @@ def loadstock(request):
                 </tr>
             '''
         return JsonResponse({
-            'trs':render(request, 'product_search.html', {'products':products, 'facture':facture, 'loadmore':True}).content.decode('utf-8'),
+            'trs':render(request, 'stocktrs.html', {'products':products, 'facture':facture, 'loadmore':True}).content.decode('utf-8'),
             'has_more': len(products) == per_page
         })
     else:
@@ -6514,7 +6514,7 @@ def loadstock(request):
                 </tr>
             '''
         return JsonResponse({
-            'trs':render(request, 'product_search.html', {'products':products, 'facture':facture, 'loadmore':True}).content.decode('utf-8'),
+            'trs':render(request, 'stocktrs.html', {'products':products, 'facture':facture, 'loadmore':True}).content.decode('utf-8'),
             'has_more': len(products) == per_page
         })
 
