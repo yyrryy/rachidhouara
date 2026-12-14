@@ -887,3 +887,39 @@ class Chargeturne(models.Model):
     startdate = models.DateField(default=None)
     enddate = models.DateField(default=None)
     charge = models.FloatField()
+
+class Devi(models.Model):
+    ispos=models.BooleanField(default=False)
+    date = models.DateTimeField(default=datetime.datetime.now, blank=True, null=True)
+    client=models.ForeignKey(Client, on_delete=models.SET_NULL, default=None, null=True, blank=True)
+    total=models.FloatField(default=0.00)
+    amountpaid=models.FloatField(default=0.00)
+    rest=models.FloatField(default=0.00)
+    bon_no=models.CharField(max_length=50, null=True, default=None)
+    note=models.CharField(max_length=5500, null=True, default=None)
+    isfarah=models.BooleanField(default=False)
+    isorgh=models.BooleanField(default=False)
+    generatedbl=models.BooleanField(default=False)
+    # bl=models.ForeignKey(Bonlivraison, on_delete=models.SET_NULL, default=None, null=True, blank=True, related_name='bonofdevi')
+    generatedbc=models.BooleanField(default=False)
+    # bc=models.ForeignKey(Command, on_delete=models.SET_NULL, default=None, null=True, blank=True, related_name='commandofdevi')
+    user=models.ForeignKey(User, on_delete=models.SET_NULL, default=None, null=True, blank=True)
+    forsupplier=models.BooleanField(default=False)
+class DeviItem(models.Model):
+    devi=models.ForeignKey(Devi, on_delete=models.CASCADE, default=None)
+    product=models.ForeignKey(Produit, on_delete=models.CASCADE, default=None, null=True)
+    remise=models.CharField(max_length=100, null=True, default=None)
+    ref=models.CharField(max_length=100, null=True, default=None)
+    name=models.TextField(null=True, default=None)
+    qty=models.IntegerField()
+    price=models.FloatField(default=0.00)
+    total=models.FloatField(default=0.00)
+    # this total represents the revenue of this product
+    client=models.ForeignKey(Client, on_delete=models.CASCADE, default=None, null=True, blank=True)
+    # track farah products in sortie items
+    isfarah=models.BooleanField(default=False)
+    # to track ligns that are facture
+    isorgh=models.BooleanField(default=False)
+    date=models.DateField(default=None, null=True, blank=True)
+    def __str__(self) -> str:
+        return f'{self.devi.bon_no} - {self.product.ref}'

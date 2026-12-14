@@ -8,42 +8,16 @@
   to { opacity: 0; }
 }
 </style>
-<!-- export -->
-<div class="exportblholder position-absolute rounded shadow bg-white d-flex p-2 justify-content-between" style="z-index: 9999; top: -10vh; left: 13%; width: 80vw; height: 10vh; transition: top .7s ease;" >
-  <div class="d-flex">
-    <div class="me-2">
-      Du <br>
-      <input type="date" class="exportdatefrom" value="{{today|date:'Y-m-d'}}">
-    </div>
-    <div>
-      Au <br>
-      <input type="date" class="exportdateto" value="{{today|date:'Y-m-d'}}">
-    </div>
-  </div>
 
-  <div class="ms-3">
-    <label for="rep">rep</label> <br>
-    <select class="repexport" style="width: 12em;">
-      <option value="">---</option>
-      {% for i in reps %}
-      <option value="{{i.id}}">{{i.name}}</option>
-      {% endfor %}
-    </select>
-  </div>
-
-  <div class="ms-3">
-    <label>Region</label> <br>
-    <input type="text" class="regionblexport">
-  </div>
-
-  <button class="btn btn-sm btn-success" onclick="exportbl(event)">
-    Export
-  </button>
-  <button class="btn btn-danger" onclick="$('.exportblholder').css('top', '-10vh')"></button>
-
-</div>
 
 <div class="bg-white shadow rounded">
+  <div class="titlebar text-center">
+  <!-- <button class="btn bg-orange" aria-label="Fermer" onclick="deletetab('')">×</button> -->
+  <div class="flex-grow-1">
+    <h2>List des devis</h2>
+  </div>
+  <!-- <button class="btn bg-orange" aria-label="Actualiser" onclick="forceupdatetab()">↻</button> -->
+</div>
   <!-- <div class="text-white rounded h3 d-flex align-items-center justify-content-between bg-darkblue">
     <div>
       {{title}}
@@ -77,8 +51,8 @@
       </select>
     </div>
     <div class="d-flex flex-column">
-      <button class="btn btn-success" style="border-radius: 10px; margin: 0 9px 9px 0;" onclick="ajaxpage('adddevis', '+bon devi', '/products/bondevi?target={{target}}&suppliersection={%if suppliersection%}1{%endif%}')">
-        +Ajouter
+      <button class="btn btn-success" style="border-radius: 10px; margin: 0 9px 9px 0;" onclick="createtab('adddevis', '+bon devi', '/products/bondevi')">
+        +Ajouter dv
       </button>
 
     </div>
@@ -118,17 +92,17 @@
           <td style="width:10%;"  onclick="sorttable(event)">Client</td>
           <td style="width:10%;" >Code client</td>
           <td style="width:10%;"  onclick="intsorttable(event)">Total</td>
-          <td style="width:10%;"  onclick="sorttable(event)">N°  bon commande</td>
-          <td style="width:10%;"  onclick="sorttable(event)">N° bon livraison</td>
+          <!-- <td style="width:10%;"  onclick="sorttable(event)">N°  bon commande</td>
+          <td style="width:10%;"  onclick="sorttable(event)">N° bon livraison</td> -->
           <td style="width:15%;"  onclick="sorttable(event)">Notes</td>
-          <td style="width:10%;"  onclick="sorttable(event)">Useer</td>
-          <td style="width:10%;" ></td>
+          <!-- <td style="width:10%;"  onclick="sorttable(event)">Useer</td> -->
+          <!-- <td style="width:10%;" ></td> -->
         </tr>
       </thead>
       <tbody class="listblbody">
         <!-- {% if order.generated %}  lightgreen;{% endif %} {% if i.isfacture%} color:blue;{%endif%} {% if order.ispaid %} text-danger{% endif %} -->
-        {% for order in bons %}
-          <tr class="ord bl-row" orderid="{{order.code}}" ondblclick="ajaxpage('bons{{order.id}}', 'Bon livraison {{order.bon_no}}', '/products/devidetails?id={{order.id}}&&target={{target}}')" style="background:" >
+        {% for order in devis %}
+          <tr class="ord bl-row" orderid="{{order.code}}" ondblclick="createtab('bons{{order.id}}', 'Bon devi {{order.bon_no}}', '/products/bondevidetails/{{order.id}}')" style="background:" >
             <td >{{ order.bon_no }}</td>
             <td >{{ order.date|date:'d/m/Y' }}</td>
             <td >{{ order.client.name }}</td>
@@ -136,7 +110,7 @@
             <td style="color: blue;">{{ order.total|floatformat:'2'|intspace}}
             </td>
             
-            <td class="">
+            <!-- <td class="">
               {% if order.generatedbc %}
               {{order.bc.bon_no}}
               
@@ -152,43 +126,23 @@
                 
 
               {% endif %}
-            </td>
+            </td> -->
             
             <td>
               {% if order.note %} {{order.note}} {% endif %}
             </td>
-            <td>
+            <!-- <td>
               {% if order.user %} {{order.user.username}} {% endif %}
-            </td>
-            <td class="d-flex">
-              <!-- <button class="btn btn-sm btn-info" onclick="makedelivered('{{order.id}}', event)"></button> -->
+            </td>-->
+            <!-- <td class="d-flex"> 
+              <button class="btn btn-sm btn-info" onclick="makedelivered('{{order.id}}', event)"></button>
               <button class="btn btn-sm bi bi-download" onclick="printlivraison('{{order.id}}', '{{target}}')"></button>
-            </td>
+            </td> -->
           
           </tr>
         {% endfor %}
       </tbody>
-      <thead style="position: sticky; bottom: 0; background: white;">
-        <tr>
-          <td style="width: 8%;"></td>
-          <td style="width: 8%;"></td>
-          <td style="width: 12%;"></td>
-          <td style="width: 5%;"></td>
-          <td style="width: 5%; background: yellowgreen;" class="totalbons" onclick="$('.hidebltotal').toggleClass('fade')">
-            <div class="hidebltotal fade">{{total|floatformat:'2'|intspace}}</div>
-          </td>
-          <td style="width: 5%;"></td>
-          <td style="width: 5%;"></td>
-          <td style="width: 5%;"></td>
-          <td style="width: 5%;"></td>
-          <td style="width: 4%;"></td>
-          <td style="width: 4%;"></td>
-          <td style="width: 5%;"></td>
-          <td style="width: 5%;"></td>
-          <td style="width: 5%;"></td>
-          <td></td>
-        </tr>
-      </thead>
+      
       <!-- <tfoot>
         <tr>
           <td>N° bon</td>

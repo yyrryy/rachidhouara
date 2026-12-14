@@ -1,32 +1,6 @@
 
 <style>
-.bonlivraison-titlebar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-radius: 14px;
-  background: linear-gradient(115deg, #203447, #2b3e50);
-  color: #fff;
-  box-shadow: 0 8px 22px rgba(32, 52, 71, .15);
-}
-.bonlivraison-titlebar h2 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-.bonlivraison-titlebar p {
-  margin: .2rem 0 0;
-  color: rgba(255,255,255,.72);
-  font-size: .85rem;
-}
-.bonlivraison-titlebar .btn {
-  min-width: 40px;
-  border: 1px solid rgba(255,255,255,.2) !important;
-  border-radius: 9px;
-  color: #fff;
-  font-size: 1.1rem;
-}
+
 .bonlivraison-shell {
   color: #263746;
 }
@@ -247,7 +221,7 @@
   }
 }
 </style>
-<div class="bonlivraison-titlebar text-center">
+<div class="titlebar text-center">
   <!-- <button class="btn bg-orange" aria-label="Fermer" onclick="deletetab('')">×</button> -->
   <div class="flex-grow-1">
     <h2>{{title}}</h2>
@@ -350,7 +324,7 @@
               <h3>Articles du bon</h3>
               <input type="text" class="searchbonlivraisoncreation" placeholder="Rechercher dans les articles…" aria-label="Rechercher dans les articles">
             </div>
-            <div class="bl-table-scroll">
+            <div class="bl-table-scroll" style="max-height: 36vh; overflow: scroll">
             <table class="table table-bordered text-center bonlivraisoncreation">
               <thead>
                   <tr>
@@ -386,7 +360,7 @@
               </tbody>
             </table>
             </div>
-            <div class="d-flex justify-content-between bg-white bl-totalbar">
+            <div class="d-flex justify-content-between bg-white bl-totalbar" style="border-top: 1px solid #e4e9ef; position: sticky; bottom: 0; z-index: 3;">
                 <button class="btn btn-success submitbonlivraison">
                       Valider le bon
                 </button>

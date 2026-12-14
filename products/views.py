@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from main.models import Produit, Mark, Category, Supplier, Stockin, Itemsbysupplier, Client, Represent, Order, Orderitem, Clientprices, Bonlivraison, Facture, Outfacture, Livraisonitem, PaymentClientbl, PaymentClientfc,  PaymentSupplier, Bonsregle, Returnedsupplier, Avoirclient, Returned, Avoirsupplier, Orderitem, Carlogos, Ordersnotif, Connectedusers, Promotion, UserSession, Refstats, Notavailable, Cart, Wich, Wishlist, Notification, Modifierstock, Cartitems, Notesrepresentant, Achathistory, Excelecheances, Tva, Etude, EtudeItem, Setting, Chargeturne
+from main.models import Produit, Mark, Category, Supplier, Stockin, Itemsbysupplier, Client, Represent, Order, Orderitem, Clientprices, Bonlivraison, Facture, Outfacture, Livraisonitem, PaymentClientbl, PaymentClientfc,  PaymentSupplier, Bonsregle, Returnedsupplier, Avoirclient, Returned, Avoirsupplier, Orderitem, Carlogos, Ordersnotif, Connectedusers, Promotion, UserSession, Refstats, Notavailable, Cart, Wich, Wishlist, Notification, Modifierstock, Cartitems, Notesrepresentant, Achathistory, Excelecheances, Tva, Etude, EtudeItem, Setting, Chargeturne, Devi, DeviItem
 from django.contrib.auth import logout
 from django.http import JsonResponse, HttpResponse
 import openpyxl
@@ -734,6 +734,29 @@ def bonlivraison(request):
         'commercials':Represent.objects.all(),
     })
 
+def bondevi(request):
+    # get the last order_no
+    # if there is no order_no then set it to this format 'ym0001'
+    # else increment it by one
+
+    # increment it
+    year = timezone.now().strftime("%y")
+    latest_receipt = Bonlivraison.objects.filter(
+        bon_no__startswith=f'DV{year}'
+    ).order_by("-bon_no").first()
+    if latest_receipt:
+        latest_receipt_no = int(latest_receipt.bon_no[-5:])
+        receipt_no = f"DV{year}{latest_receipt_no + 1:05}"
+    else:
+        receipt_no = f"DV{year}00001"
+    print('>>>>>>', receipt_no)
+    return render(request, 'bondevi.html', {
+        'title':'Bon devi',
+        # 'clients':Client.objects.all(),
+        # 'products':Produit.objects.all(),
+        'commercials':Represent.objects.all(),
+    })
+
 def facture(request):
     # get the last order_no
     # if there is no order_no then set it to this format 'ym0001'
@@ -944,6 +967,72 @@ def addbonlivraison(request):
     serverip = serverip.serverip if serverip else None
     if serverip:
         Thread(target=updatestockinremoteserver, args=(uniqcides, serverip)).start()
+    # increment it
+    return JsonResponse({
+        "success":True
+    })
+
+def addbondevi(request):
+
+    #current_time = datetime.now().strftime('%H:%M:%S')
+    clientid=request.POST.get('clientid')
+    products=request.POST.get('products')
+    totalbon=request.POST.get('totalbon')
+    orderid=request.POST.get('orderid', None)
+    # orderno
+    transport=request.POST.get('transport')
+    note=request.POST.get('note')
+    paymenttype=request.POST.get('iscontre')
+    datebon=request.POST.get('datebon')
+    datebon=datetime.strptime(f'{datebon}', '%Y-%m-%d')
+    client=Client.objects.get(pk=clientid)
+    client.soldtotal=round(float(client.soldtotal)+float(totalbon), 2)
+    client.soldbl=round(float(client.soldbl)+float(totalbon), 2)
+    client.save()
+    if orderid is not None:
+        cmnd=Order.objects.get(pk=orderid)
+        cmnd.isdelivered=True
+        cmnd.save()
+    # get the last bon no
+    year = timezone.now().strftime("%y")
+    latest_receipt = Bonlivraison.objects.filter(
+        bon_no__startswith=f'DV{year}'
+    ).order_by("-bon_no").first()
+    if latest_receipt:
+        latest_receipt_no = int(latest_receipt.bon_no[-5:])
+        receipt_no = f"DV{year}{latest_receipt_no + 1:05}"
+    else:
+        receipt_no = f"DV{year}00001"
+    order=Devi.objects.create(
+        client_id=clientid,
+        total=totalbon,
+        date=datebon,
+        bon_no=receipt_no,
+        note=note,
+        # iscontre=iscontre
+    )
+    print('>>>>>>', len(json.loads(products))>0)
+    uniqcides=[]
+    if len(json.loads(products))>0:
+        with transaction.atomic():
+            for i in json.loads(products):
+                product=Produit.objects.get(pk=i['productid'])
+                product.stocktotal=int(product.stocktotal)-int(i['qty'])
+                product.save()
+                DeviItem.objects.create(
+                    devi=order,
+                    remise=i['remise'],
+                    name=i['name'],
+                    ref=i['ref'],
+                    product=product,
+                    qty=i['qty'],
+                    price=i['price'],
+                    total=i['total'],
+                    client_id=clientid,
+                    date=datebon
+                )
+    # after the loop, we will have the uniqcides of the products in the list, a function in a tread
+    
     # increment it
     return JsonResponse({
         "success":True
@@ -1414,6 +1503,18 @@ def bonlivraisondetails(request, id):
         'reps':Represent.objects.all()
     }
     return render(request, 'bonlivraisondetails.html', ctx)
+
+def bondevidetails(request, id):
+    order=Devi.objects.get(pk=id)
+    orderitems=DeviItem.objects.filter(devi=order).order_by('product__name')
+    orderitems=list(orderitems)
+    orderitems=[orderitems[i:i+34] for i in range(0, len(orderitems), 34)]
+    ctx={
+        'title':f'Bon devi {order.bon_no}',
+        'order':order,
+        'orderitems':orderitems
+    }
+    return render(request, 'bondevidetails.html', ctx)
 
 
 def facturedetails(request, id):
@@ -8771,65 +8872,9 @@ def datepdct(request):
 
 def showdeactivated(request):
     products=Produit.objects.filter(isactive=False)[:100]
-    trs=''
-    for i in products:
-        trs+=f"""
-            <tr ondblclick="createtab('addpdct{i.id}', 'Produit {i.ref}', '/products/viewoneproduct/{i.id}')"
-                style="background:{'#f3d6d694;' if not i.isactive else '' }"
-                    data-product-id="{ i.id }" class="product-row notactive">
-                    <td >
-                        {i.ref.upper()}
-                    </td>
-                    <td>
-                        {i.name}
-                    </td>
-
-                    <td class="text-center prachat">
-                        {i.buyprice if i.buyprice else 0}
-                    </td>
-                    <td class="text-center">
-                        {i.sellprice}
-                    </td>
-                    <td class="text-center">
-                        {i.remise}
-                    </td>
-                    <td class="text-center">
-                        {i.prixnet}
-                    </td>
-                    <td class="text-center text-danger stock">
-                        {i.stocktotal}
-                    </td>
-                    <td class="text-center stockfacture" style="color: blue;">
-                        <span class="stockfacture invisible">{i.stockfacture}</span>
-                    </td>
-
-                    <td>
-                        {i.diametre}
-                    </td>
-                    <td class="text-success">
-                        {i.block}
-                    </td>
-                    <td>
-                        {i.coderef}
-                    </td>
-                    <td>
-                        {i.getequivalent()[0] if i.getequivalent() else ''}
-                    </td>
-                    <td>
-                        {i.getequivalent()[1] if i.getequivalent() else ''}
-                    </td>
-                    <td>
-                        {i.getequivalent()[2] if i.getequivalent() else ''}
-                    </td>
-                    <td>
-                        {i.mark}
-                    </td>
-
-                </tr>
-        """
-
+    
     return JsonResponse({
-        'trs':trs,
+        'trs':render(request, 'stocktrs.html', {'products':products}).content.decode('utf-8'),
         'has_more': len(products) == 100
     })
 
@@ -11259,37 +11304,26 @@ def getachatfacture(request):
     year=request.GET.get('year') or thisyear
     print('year >>', year)
     bons=Itemsbysupplier.objects.filter(date__year=year, isfacture=True).order_by('-date')
-    print(bons)
     total=round(bons.aggregate(Sum('total'))['total__sum'] or 0, 2)
     totaltva=round(bons.aggregate(Sum('tva'))['tva__sum'] or 0, 2)
-    trs=''
-    for order in bons:
-        trs+=f'''
-            <tr class="" orderid="{order.id}" ondblclick="createtab('bonachat{order.id}', 'Bon achat {order.nbon}', '/products/bonachatdetails/{order.id}')">
-            <td>{ order.nbon }</td>
-            <td>{ order.date.strftime("%d/%m/%Y") }</td>
-            <td>{ order.supplier.name }</td>
-            <td>{ order.total}</td>
-            <td>{ order.tva}</td>
-            <td>{"Facture"if order.isfacture else "Bl"}</td>
-            <td>{ round(order.supplier.rest, 2) }</td>
-            <td class="d-flex">
-                <div>{"R0"if order.ispaid else "N1"}</div>
-                <div style="width:15px; height:15px; border-radius:50%; background:{"green"if order.ispaid else "red"};" ></div>
-            </td>
-            <td>
-              <button class="btn bi bi-download" onclick="printbonachat('{order.id}')"></button>
-            </td>
-
-          </tr>
-            '''
-
-
     return JsonResponse({
     'success':True,
-    'trs':trs,
+    'trs':render(request, 'achatlist.html', {'bons':bons}).content.decode('utf-8'),
     'total':total
     })
+def getachatnonregle(request):
+    thisyear=timezone.now().year
+    year=request.GET.get('year') or thisyear
+    print('year >>', year)
+    bons=Itemsbysupplier.objects.filter(date__year=year, ispaid=False).order_by('-date')
+    total=round(bons.aggregate(Sum('total'))['total__sum'] or 0, 2)
+    totaltva=round(bons.aggregate(Sum('tva'))['tva__sum'] or 0, 2)
+    return JsonResponse({
+    'success':True,
+    'trs':render(request, 'achatlist.html', {'bons':bons}).content.decode('utf-8'),
+    'total':total
+    })
+
 def etatblfc(request):
     current_year = datetime.now().year
     # Create a date object for the first day of the current year
@@ -12050,3 +12084,7 @@ def saveconfiguration(request):
     return JsonResponse({
         'success':True
     })
+
+def listdevis(request):
+    devis=Devi.objects.all().order_by('-date')
+    return render(request, 'listdevi.html', {'devis':devis})

@@ -24,6 +24,33 @@
     <link href="{% static 'css/tabulator.min.css'%}" rel="stylesheet" />
     <link rel="stylesheet" href="/static/css/datepicker.css">
     <style>
+      .titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #203447, #2b3e50);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(32, 52, 71, .15);
+}
+.titlebar h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.titlebar p {
+  margin: .2rem 0 0;
+  color: rgba(255,255,255,.72);
+  font-size: .85rem;
+}
+.titlebar .btn {
+  min-width: 40px;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 9px;
+  color: #fff;
+  font-size: 1.1rem;
+}
       body{
         font-family: Arial, sans-serif;
       }
@@ -1112,6 +1139,8 @@ a .uil {
                           <a class="dropdown-item" href="#" onclick="createtab('addjournalvente', 'JOURN VENTE', '/products/journalvente')">Journal Ventes</a>
                           <a class="dropdown-item" href="#" onclick="createtab('addjournalventefc', 'JOURNAL VENTE FC', '/products/journalventefc')">Journal Ventes FC</a>
                           {%endif%}
+                          <a class="dropdown-item" href="#" onclick="createtab('addlistdevis', 'LISTE DES DEVIS', '/products/listdevis')">List devis</a>
+                          
                         </div>
                       </li>
                       <li onmouseleave="$(this).find('.dropdown-menu').removeClass('show'),$(this).find('.nav-link').removeClass('active')">
@@ -2712,15 +2741,15 @@ function printbonachat(bonid){
         let price = tr.find('.price').val()
         let remise = tr.find('.remise').val()
         // net price will be prix achat
-        let netprice=price-(price*remise/100)
+        let netprice=(price-(price*remise/100)).toFixed(2)
 
         let total = tr.find('.total')
         // update also net in tr row if it's in row
         let net = tr.find('.netprice')
         if (net.length){
-          net.text(netprice.toFixed(2))
+          net.text(netprice)
         }
-        let totalvalue=(netprice*qty).toFixed(2)
+        let totalvalue=(netprice*qty)
         total.html(totalvalue)
 
         totals=parentdiv.find('.total')

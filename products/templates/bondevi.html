@@ -1,43 +1,241 @@
 
 <style>
-    .autocomplete {
-  position: relative;
-  width: 300px; /* Adjust as needed */
-}
 
-#search-input {
-  width: 100%;
-  padding: 10px;
+.bondevi-shell {
+  color: #263746;
 }
-
-#suggestion-list {
-  position: absolute;
-  list-style: none;
-  background-color: white;
-  border: 1px solid #ccc;
-  max-height: 200px;
-  overflow-y: auto;
-  width: 100%;
+.bondevi-shell .data,
+.bondevi-shell .tableholder {
+  border: 1px solid #e4e9ef;
+  border-radius: 14px !important;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(32, 52, 71, .07) !important;
+}
+.bondevi-shell .data {
+  display: grid !important;
+  grid-template-columns: minmax(250px, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 1.25rem;
+  margin-bottom: 1rem !important;
+  padding: 1.25rem !important;
+}
+.bondevi-shell .data > .col-5,
+.bondevi-shell .data > .productsholder {
+  width: auto;
+  max-width: none;
   padding: 0;
+}
+.bondevi-shell .clientselectblholder,
+.bondevi-shell .cerpselectholder {
+  padding: .8rem;
+  border: 1px solid #e7ebf0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+.bondevi-shell .clientselectblholder small,
+.bondevi-shell .cerpselectholder small,
+.bondevi-shell .field-label {
+  display: block;
+  margin-bottom: .35rem;
+  color: #526579;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.bondevi-shell .oldbonswarning {
+  margin-bottom: .6rem;
+  border-radius: 8px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.bondevi-shell .data .form-control,
+.bondevi-shell .data select:not(.select2-hidden-accessible) {
+  min-height: 42px;
+  border: 1px solid #d8e0e8;
+  border-radius: 8px;
+  background-color: #fff;
+}
+.bondevi-shell .iscontreselect {
+  width: 100%;
+  min-height: 42px;
+  padding: .45rem .75rem;
+  border: 1px solid #d8e0e8;
+  border-radius: 8px;
+  color: #263746;
+  background: #fff;
+}
+.bondevi-shell .productsholder:not(.d-none) {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
   margin: 0;
 }
+.bondevi-shell .productsholder > .col-12 {
+  grid-column: 1 / -1;
+  width: auto;
+  padding: 0;
+}
+.bondevi-shell .productsholder > .col-3 {
+  width: auto;
+  max-width: none;
+  padding: 0;
+}
+.bondevi-shell .productsholder .btn {
+  width: 100%;
+  min-height: 42px;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--darkblue);
+  color: #fff;
+  font-weight: 700;
+}
+.bondevi-shell .addstock,
+.bondevi-shell .addstockfacture,
+.bondevi-shell .addclientprice {
+  min-height: 1rem;
+  padding: .2rem .15rem 0;
+  font-size: .75rem;
+}
+.bondevi-shell .tableholder {
+  padding: 1rem !important;
+  overflow: hidden;
+}
+.bondevi-shell .bl-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .8rem;
+}
+.bondevi-shell .bl-table-toolbar h3 {
+  margin: 0;
+  color: #263746;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.bondevi-shell .searchbondevicreation {
+  width: min(100%, 300px);
+  min-height: 40px;
+  padding: .5rem .75rem;
+  border: 1px solid #d8e0e8;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+.bondevi-shell .bl-table-scroll {
+  max-height: min(52vh, 620px);
+  overflow: auto;
+  border: 1px solid #e4e9ef;
+  border-radius: 10px;
+}
+.bondevi-shell .bondevicreation {
+  min-width: 900px;
+  margin: 0;
+}
+.bondevi-shell .bondevicreation thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #edf2f7 !important;
+  color: #2b3e50 !important;
+}
+.bondevi-shell .bondevicreation th {
+  border-color: #dce3ea;
+  padding: .65rem .35rem !important;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+.bondevi-shell .bondevicreation tbody td {
+  padding: .45rem .35rem !important;
+  vertical-align: middle;
+}
+.bondevi-shell .bondevicreation tbody tr:hover {
+  background: #f7f9fc;
+}
+.bondevi-shell .bondevicreation input {
+  min-width: 58px;
+  min-height: 34px;
+  border: 1px solid #d8e0e8;
+  border-radius: 6px;
+  text-align: center;
+}
+.bondevi-shell .bondevicreation .name {
+  min-width: 170px;
+}
+.bondevi-shell .bl-totalbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  align-items: center;
+  margin: .8rem -1rem -1rem;
+  padding: .85rem 1rem;
+  border-top: 1px solid #e4e9ef;
+  background: rgba(255,255,255,.97) !important;
+}
+.bondevi-shell .submitbondevi {
+  min-width: 155px;
+  padding: .65rem 1rem;
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-weight: 700;
+}
+.bondevi-shell .totalbondevi {
+  display: inline-block;
+  padding: .45rem .8rem;
+  border-radius: 8px;
+  background: #fff4e8;
+  color: #a74b0b !important;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 900px) {
+  .bondevi-shell .data {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .bondevi-titlebar {
+    padding: .8rem;
+  }
+  .bondevi-titlebar h2 {
+    font-size: 1rem;
+  }
+  .bondevi-shell .data,
+  .bondevi-shell .tableholder {
+    padding: .8rem !important;
+  }
+  .bondevi-shell .productsholder:not(.d-none) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bondevi-shell .bl-table-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .bondevi-shell .searchbondevicreation {
+    width: 100%;
+  }
+  .bondevi-shell .submitbondevi {
+    min-width: 0;
+  }
+}
 </style>
-<div class="text-white rounded h3 d-flex align-items-center justify-content-between bg-darkblue">
-  <!-- <button class="btn bg-orange" style="border:1px solid var(--orange);" onclick="deletetab('')">x</button> -->
-  <div>
-    {{title}}
+<div class="titlebar text-center">
+  <!-- <button class="btn bg-orange" aria-label="Fermer" onclick="deletetab('')">×</button> -->
+  <div class="flex-grow-1">
+    <h2>{{title}}</h2>
   </div>
-  <!-- <button class="btn bg-orange" style="border:1px solid var(--orange);" onclick="forceupdatetab()">↻</button> -->
+  <!-- <button class="btn bg-orange" aria-label="Actualiser" onclick="forceupdatetab()">↻</button> -->
 </div>
-  <div class="bondeviparentdiv">
+  <div class="bondevi-shell">
          <div class="bg-white rounded shadow p-2 mb-3 data d-flex justify-content-between">
-            <div class="col-5">
-                <div class="mb-2 clientselectblholder">
-                    <div class="alert alert-danger p-2 d-none oldbonswarning">
-                      CLIENT ANCIEN BONS/FACTURE
-                    </div>
-                    <small>Clients:
-                    </small>
+            <div class="col-5 row">
+                <div class="mb-2 clientselectblholder col-6">
+                    <!-- <div class="alert alert-danger p-2 oldbonswarning">
+                      Sold : <b class="soldclient"></b>
+                    </div> -->
+                    <small>Client</small>
                     <!-- <button type="button" name="button" class="btn bg-darkblue text-white" onclick="refreshselectclient(event)">↻</button> -->
 
                     <select name="client" id="" style="width:100%;" class="select2 clientselectbl form-select notemptylivraison select2client">
@@ -47,8 +245,8 @@
                         {% endfor %} -->
                     </select>
                 </div>
-                <!-- <div class="mb-2 cerpselectholder">
-                    <small>Representant:</small> <strong class="text-danger repblname"></strong>
+                <!-- <div class="mb-2 cerpselectholder col-6">
+                    <small>Représentant</small> <strong class="text-danger repblname"></strong>
                     <select name="representant" id="" style="width:100%;" class="select2 repsselectsbl form-select notemptylivraison">
                         <option value="">---</option>
                         {% for i in commercials %}
@@ -56,43 +254,55 @@
                         {% endfor %}
                     </select>
                 </div> -->
-                <div class="mb-2">
+                <div class="mb-2 col-4">
+                    <label class="field-label">Date</label>
                     <input type="date" class="form-control datebonbl" name="datebon" placeholder="Date bon">
+                <!-- </div>
+                <div class="mb-2 col-4">
+                  <label class="field-label" for="bondevi-transport">Transport</label>
+                  <input id="bondevi-transport" placeholder="Frais ou mode de transport" type="text" class="form-control transport" name="transport">
                 </div>
+                <div class="mb-2 col-4">
+                    <label class="field-label">Mode de règlement</label>
+                    <select class="iscontreselect" name="">
+                      <option value="Simple">Simple</option>
+                      <option value="Espece">Espece</option>
+                      <option value="Cheque">Cheque</option>
+                      <option value="Traite">Traite</option>
+                    </select>
+                </div> -->
                 <div class="mb-2">
-                  <input placeholder="transport" type="text" class="form-control transport" name="transport">
+                    <label class="field-label" for="bondevi-note">Note</label>
+                    <input id="bondevi-note" type="text" class="form-control note" name="note" placeholder="Ajouter une note">
                 </div>
-                <div class="mb-2">
-                    <input type="text" class="form-control note" name="note" placeholder="Note">
-                </div>
+                
             </div>
 
             <div class="col-7 row productsholder d-none">
               <div class="col-12">
-
+                <label class="field-label" for="productsselect2">Ajouter un article</label>
                 <select class="resultsholderbondevi mb-2 form-select " style="width: 100%;" id="productsselect2">
 
                 </select>
               </div>
               <div class="col-3">
+                <label class="field-label">Quantité</label>
                 <input type="number" class="form-control" placeholder="Quantité" name="addqty">
                 <div class="addstock text-danger"></div>
-                <div hidden class="addstockfacture text-danger mt-2"></div>
+                <div class="addstockfacture text-danger mt-2"></div>
               </div>
               <div class="col-3">
+                <label class="field-label">Prix unitaire</label>
                 <input type="number" class="form-control" placeholder="Prix" name="addprice">
                 <div class="addclientprice text-danger"></div>
               </div>
               <div class="col-3">
+                <label class="field-label">Remise (%)</label>
                 <input type="number" class="form-control" placeholder="Remise" name="addremise">
               </div>
               <div class="col-3">
-                <button class="btn" onclick="addrowbondevi(event)" style="border: 4px solid;
-                border-color: var(--darkblue);
-                border-radius: 10px;
-                height: 36px;
-                text-align: center;
-                background: #00800024;">Valider</button>
+                <label class="field-label">&nbsp;</label>
+                <button class="btn" onclick="addrowbondevi(event)">Ajouter</button>
               </div>
               <input hidden readonly type="text" name="addname" class="form-control">
             </div>
@@ -110,29 +320,24 @@
                   </small>
                   <input type="text" name="ref" class="form-control searchref">
               </div> -->
-              <div class="d-flex justify-content-between">
-
-                  <div class="mb-3 col-5">
-
-                </div>
-
+            <div class="bl-table-toolbar">
+              <h3>Articles du bon</h3>
+              <input type="text" class="searchbondevicreation" placeholder="Rechercher dans les articles…" aria-label="Rechercher dans les articles">
             </div>
-            <div class="col-5">
-              <input type="text" class="searchbondevicreation" placeholder="Search..." />
-            </div>
+            <div class="bl-table-scroll" style="max-height: 36vh; overflow: scroll">
             <table class="table table-bordered text-center bondevicreation">
-              <thead style="background: orange; color:#091b27;">
+              <thead>
                   <tr>
-                      <td style="padding: 2px 0; font-size: 13px; width: 9%;">REF</td>
-                      <td style="padding: 2px 0; font-size: 13px;">Article</td>
-                      <td style="padding: 2px 0; font-size: 13px; width: 9%;">Dernier Pr.</td>
-                      <td style="padding: 2px 0; font-size: 13px;">Stock</td>
-                      <td style="padding: 2px 0; font-size: 13px; width: 9%;">Dernier Pr. cli</td>
-                      <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Quantité</td>
-                      <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Prix unit.</td>
-                      <td style="padding: 2px 0; font-size: 13px;width: 3%;" >Remise</td>
-                      <td style="padding: 2px 0; font-size: 13px;width: 6%;" >Prix Net</td>
-                      <td style="padding: 2px 0; font-size: 13px;">Total</td>
+                      <th style="width: 9%;">Réf.</th>
+                      <th>Article</th>
+                      <th style="width: 9%;">Dernier prix</th>
+                      <th>Stock</th>
+                      <th style="width: 9%;">Dernier prix client</th>
+                      <th style="width: 6%;">Qté</th>
+                      <th style="width: 6%;">Prix unit.</th>
+                      <th style="width: 5%;">Remise</th>
+                      <th style="width: 8%;">Prix net</th>
+                      <th>Total</th>
                   </tr>
               </thead>
               <!-- <tfoot>
@@ -154,9 +359,10 @@
 
               </tbody>
             </table>
-            <div class="d-flex justify-content-between bg-white" style="position: sticky; bottom: 0;">
-                <button class="btn btn-success submitbondevi" style="border-radius: 10px;">
-                      Valider
+            </div>
+            <div class="d-flex justify-content-between bg-white bl-totalbar" style="border-top: 1px solid #e4e9ef; position: sticky; bottom: 0; z-index: 3;">
+                <button class="btn btn-success submitbondevi">
+                      Valider devi
                 </button>
                 <b class="totalbon text-danger totalbondevi">
                   0.00
@@ -175,7 +381,7 @@
         ajax: {
           type:'get',
           dataType: 'json',
-          url: '/products/searchclient?target={{target}}',
+          url: '/products/searchclient',
           data: function (params) {
             var query = {
               term: params.term,
@@ -237,7 +443,6 @@
                 parentdiv.find('.totalbondevi').html(totalbonvalue)
                 // Reset the count
                 clicksinbl = 0;
-                removeinlocalstorage('bondevi', id)
 
               }
                 , function(){ alertify.error('Cancel')});
@@ -282,7 +487,6 @@
 
         // here is the case if qty is greater than stock
         console.log(addqty.val(), stock)
-        
         if (parseInt(addqty.val())>parseInt(stock)){
           console.log('qty', addqty.val(), 'stock', stock, 'qty > stock', addqty>stock)
 
@@ -313,47 +517,31 @@
             <tr class="itemrow ${stock<=0? "text-danger":"" }" id=${id}>: 2
                 <td style="padding: 2px 0; font-size: 13px;" class="ref" onclick="removelinebl(event, ${id})">${ref}</td>
                 <td style="padding: 2px 0; font-size: 13px;" class="name text-start">${name}</td>
-                <td style="paddingpx 0; font-size: 13px;" class="dp">${dp}</td>
-                <td style="padding: 2px 0; font-size: 13px;" class="stock">${stock}</td>
+                <td style="paddingpx 0; font-size: 13px;">--</td>
+                <td style="padding: 2px 0; font-size: 13px;">${stock}</td>
                 <td style="padding: 2px 0; font-size: 13px;" class="clientprice">${priceclient}</td>
-                <td style="padding: 2px 0; font-size: 13px;"><input type="number" class="calculate qty notemptylivraison" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="qty" value="${addqty.val()}" style="height:23px; width:100%;"></td>
-                <td style="padding: 2px 0; font-size: 13px;"><input type="number" class="calculate price notemptylivraison" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="price" value="${addprice.val()}" step=0.01 style="height:23px; width:100%;"></td>
-                <td style="padding: 2px 0; font-size: 13px;"><input type="number" value="${addremise.val()}" class="calculate remise" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="remise" style="height:23px; width:100%;"></td>
+                <td style="padding: 2px 0; font-size: 13px;"><input type="number" class="calculate qty notemptylivraison" onkeyup="calculate(event)" name="qty" value="${addqty.val()}" style="height:23px; width:100%;"></td>
+                <td style="padding: 2px 0; font-size: 13px;"><input type="number" class="calculate price notemptylivraison" onkeyup="calculate(event)" name="price" value="${addprice.val()}" step=0.01 style="height:23px; width:100%;"></td>
+                <td style="padding: 2px 0; font-size: 13px;"><input type="number" value="${addremise.val()}" class="calculate remise" onkeyup="calculate(event)" name="remise" style="height:23px; width:100%;"></td>
                 <td style="padding: 2px 0; font-size: 13px;" class="netprice">${netprice}</td>
                 <td style="padding: 2px 0; font-size: 13px;" class="total">${addtotal}</td>
                 <input type="hidden" name="productid" value="${id}">
 
             </tr>
             `
-            item={
-              'id': id,
-              'qty': addqty.val(),
-              'price': addprice.val(),
-              'remise': addremise.val(),
-              'total': addtotal,
-              'name': name,
-              'ref': ref,
-              'dp': dp,
-              'stock': stock,
-              'clientprice': priceclient,
-              'netprice': netprice
-            }
-            // prepare item to be saved in localstorage
-            
+
             bonachatbody.prepend(tr)
             // delete selected option
             parentdiv.find('.addstock').val('')
-            parentdiv.find('.addstockfacture').val('')
+              parentdiv.find('.addstockfacture').val('')
             addqty.val('')
             addname.val('')
             addremise.val('')
             addprice.val('')
             var totalSum = 0;
             parentdiv.find('.total').each(function() {
-              totalSum += parseFloat($(this).text());
+                totalSum += parseFloat($(this).text());
             });
-            
-            console.log('saving items')
             parentdiv.find('.totalbon').text(totalSum.toFixed(2))
             parentdiv.find('.resultsholderbondevi').select2('open')
           }, function(){
@@ -376,31 +564,19 @@
         <tr class="itemrow ${stock<=0? "text-danger":"" }">: 2
             <td style="padding: 2px 0; font-size: 13px;" class="ref" onclick="removelinebl(event, ${id})">${ref}</td>
             <td style="padding: 2px 0; font-size: 13px;" class="name text-start">${name}</td>
-            <td style="paddingpx 0; font-size: 13px;" class="dp">${dp}</td>
-            <td style="padding: 2px 0; font-size: 13px;" class="stock">${stock}</td>
+            <td style="paddingpx 0; font-size: 13px;">${dp}</td>
+            <td style="padding: 2px 0; font-size: 13px;">${stock}</td>
             <td style="padding: 2px 0; font-size: 13px;" class="clientprice">${priceclient}</td>
-            <td style="padding: 2px 0; font-size: 13px;"><input type="number" class="calculate qty notemptylivraison" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="qty" value="${addqty.val()}" style="height:23px; width:100%;"></td>
-            <td style="padding: 2px 0; font-size: 13px;"><input type="number" class="calculate price notemptylivraison" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="price" value="${addprice.val()}" step=0.01 style="height:23px; width:100%;"></td>
-            <td style="padding: 2px 0; font-size: 13px;"><input type="number" value="${addremise.val()}" class="calculate remise" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="remise" style="height:23px; width:100%;"></td>
+            <td style="padding: 2px 0; font-size: 13px;"><input type="number" class="calculate qty notemptylivraison" onkeyup="calculate(event)" name="qty" value="${addqty.val()}" style="height:23px; width:100%;"></td>
+            <td style="padding: 2px 0; font-size: 13px;"><input type="number" class="calculate price notemptylivraison" onkeyup="calculate(event)" name="price" value="${addprice.val()}" step=0.01 style="height:23px; width:100%;"></td>
+            <td style="padding: 2px 0; font-size: 13px;"><input type="number" value="${addremise.val()}" class="calculate remise" onkeyup="calculate(event)" name="remise" style="height:23px; width:100%;"></td>
             <td style="padding: 2px 0; font-size: 13px;" class="netprice">${netprice}</td>
             <td style="padding: 2px 0; font-size: 13px;" class="total">${addtotal}</td>
             <input type="hidden" name="productid" value="${id}">
 
         </tr>
         `
-        item={
-          'id': id,
-          'qty': addqty.val(),
-          'price': addprice.val(),
-          'remise': addremise.val(),
-          'total': addtotal,
-          'name': name,
-          'ref': ref,
-          'dp': dp,
-          'stock': stock,
-          'clientprice': priceclient,
-          'netprice': netprice
-        }
+
         bonachatbody.prepend(tr)
         // delete selected option
         addqty.val('')
@@ -415,8 +591,6 @@
         totals.each(function() {
             totalSum += parseFloat($(this).text());
         });
-        
-        savetolocalstorage(item, totalSum, 'bondevi')
         totalbon.text(totalSum.toFixed(2))
         // $('.resultsholderbondevi').val('').trigger('change')
         $('.resultsholderbondevi').select2('open')
@@ -434,7 +608,7 @@
         return
       }else{
         parentdiv.find('.productsholder').removeClass('d-none')
-        //$.get('products/getclientrep/'+$(this).val(), function(data){
+        //$.get('/products/getclientrep/'+$(this).val(), function(data){
         //  $('.repsselectsbl').val(data.id).trigger('change')
         //})
         $('#productsselect2').select2({
@@ -443,64 +617,7 @@
         ajax: {
           type:'get',
           dataType: 'json',
-          url: '/products/searchproduct?target={{target}}',
-          data: function (params) {
-            var query = {
-              term: params.term,
-            }
-            // Query parameters will be ?search=[term]&type=public
-            return query;
-          },
-          proccessresults: function (data) {
-              return {
-                results:data.results
-              }
-          },
-          cache:true
-        },
-        minimumInputLength: 1,
-        placeholder:'Chercher Produits',
-        // templateResult: formatRepo,
-        // templateSelection: formatRepoSelection,
-      });
-        function formatRepo (repo) {
-          if (repo.loading) {
-            return repo.text;
-          }
-
-          var $container = $(
-            `<strong style="color:${repo.stock>0?"blue":"red"};">${repo.text}</div>`
-            );
-
-
-
-            return $container;
-        }
-
-        function formatRepoSelection (repo) {
-          return repo.text;
-        }
-      }//end else
-
-    })
-    $('.clientselectbl').on('change', function(){
-      parentdiv=$(this).parent().parent().parent()
-      parentdiv.find('.productsholder').removeClass('d-none')
-        console.log('check for old unpaid bons')
-        $.get('products/checkoldunpaidbons', {"clientid":$(this).val()}, (data)=>{
-          if (data.exist){
-          $('.oldbonswarning').removeClass('d-none')
-          }else{
-            $('.oldbonswarning').addClass('d-none')
-          }
-        })
-        $('#productsselect2').select2({
-
-
-        ajax: {
-          type:'get',
-          dataType: 'json',
-          url: '/products/searchproduct?target={{target}}',
+          url: '/products/searchproduct',
           data: function (params) {
             var query = {
               term: params.term,
@@ -520,112 +637,101 @@
         templateResult: formatRepo,
         templateSelection: formatRepoSelection,
       });
-        
-      // if ($(this).val()==''||$('.repsselectsbl').val()==''){
-      //   $.get('products/getclientrep/'+$(this).val(), function(data){
-      //     console.log(data)
-      //     $('.repblname').text(data.name)
-      //     //$('.repsselectsbl').val(data.id).trigger('change')
-      //   })
-      //   console.log('check for old unpaid bons')
-      //   $.get('products/checkoldunpaidbons', {"clientid":$(this).val()}, (data)=>{
-      //     if (data.exist){
-      //       $('.oldbonswarning').removeClass('d-none')
-      //     }else{
-      //       $('.oldbonswarning').addClass('d-none')
-      //     }
-      //   })
-      //   parentdiv.find('.productsholder').addClass('d-none')
-      //   return
-      // }else{
-      //   parentdiv.find('.productsholder').removeClass('d-none')
-      //   console.log('check for old unpaid bons')
-      //   $.get('products/checkoldunpaidbons', {"clientid":$(this).val()}, (data)=>{
-      //     if (data.exist){
-      //     $('.oldbonswarning').removeClass('d-none')
-      //     }else{
-      //       $('.oldbonswarning').addClass('d-none')
-      //     }
-      //   })
-      //   $('#productsselect2').select2({
+        function formatRepo (repo) {
+          if (repo.loading) {
+            return repo.text;
+          }
 
-
-      //   ajax: {
-      //     type:'get',
-      //     dataType: 'json',
-      //     url: '/products/searchproduct?target={{target}}',
-      //     data: function (params) {
-      //       var query = {
-      //         term: params.term,
-      //       }
-      //       // Query parameters will be ?search=[term]&type=public
-      //       return query;
-      //     },
-      //     proccessresults: function (data) {
-      //         return {
-      //           results:data.results
-      //         }
-      //     },
-      //     cache:true
-      //   },
-      //   minimumInputLength: 1,
-      //   placeholder:'Chercher Produits',
-      //   templateResult: formatRepo,
-      //   templateSelection: formatRepoSelection,
-      // });
-      //   function formatRepo (repo) {
-      //     if (repo.loading) {
-      //       return repo.text;
-      //     }
-
-      //     var $container = $(
-      //       `<strong style="color:${repo.stock>0?"blue":"red"};">${repo.text}</div>`
-      //       );
+          var $container = $(
+            `<div class="row">
+              <div class="col-10">
+                <strong style="color:${repo.stock>0?"blue":"red"};">${repo.text}</strong>
+                <div class="col-12">
+                  Pr achat: ${repo.buyprice}
+                </div>
+              </div>
+              <div class="col-2">
+                <img src="${repo.image}" style="width:100%;">
+                <div class="col-12">
+                  Marque: ${repo.mark}
+                </div>
+              </div>
+            </div>`
+            );
 
 
 
-      //       return $container;
-      //   }
+            return $container;
+        }
 
-      //   function formatRepoSelection (repo) {
-      //     return repo.text;
-      //   }
-      //}end else
+        function formatRepoSelection (repo) {
+          return repo.text;
+        }
+      }//end else
 
     })
-    //localStorage.removeItem('pdctsinbondevi')
-    //localStorage.setItem('pdctsinbondevi', '[]')
+    $('.clientselectbl').on('change', function(){
+      parentdiv=$(this).parent().parent().parent()
+      
+        parentdiv.find('.productsholder').removeClass('d-none')
+        console.log('check for old unpaid bons')
+        $.get('/products/checkoldunpaidbons', {"clientid":$(this).val()}, (data)=>{
+          if (data.exist){
+          $('.oldbonswarning').removeClass('d-none')
+          }else{
+            $('.oldbonswarning').addClass('d-none')
+          }
+        })
+        $('#productsselect2').select2({
+
+
+        ajax: {
+          type:'get',
+          dataType: 'json',
+          url: '/products/searchproduct',
+          data: function (params) {
+            var query = {
+              term: params.term,
+            }
+            // Query parameters will be ?search=[term]&type=public
+            return query;
+          },
+          proccessresults: function (data) {
+              return {
+                results:data.results
+              }
+          },
+          cache:true
+        },
+        minimumInputLength: 1,
+        placeholder:'Chercher Produits',
+        templateResult: formatRepo,
+        templateSelection: formatRepoSelection,
+      });
+        function formatRepo (repo) {
+          if (repo.loading) {
+            return repo.text;
+          }
+
+          var $container = $(
+            `<strong style="color:${repo.stock>0?"blue":"red"};">${repo.text}</div>`
+            );
+
+
+
+            return $container;
+        }
+
+        function formatRepoSelection (repo) {
+          return repo.text;
+        }
+
+    })
+    localStorage.removeItem('pdctsinbondevi')
+    localStorage.setItem('pdctsinbondevi', '[]')
 
     $(document).ready(function(){
       $('.clientselectbl').select2('open')
-      // get products from localstorage
-      pdcts=JSON.parse(localStorage.getItem('bondevi')) || []
-      total=localStorage.getItem('totalbondevi') || 0
-      parentdiv=$('.bondevibody')
-      for (let i=0; i<pdcts.length; i++){
-        item=pdcts[i]
-        let tr = `
-        <tr class="itemrow ${item.stock<=0? "text-danger":"" }" id=${item.id}>
-            <td style="padding: 2px 0; font-size: 13px;" class="ref" onclick="removelinebl(event, ${item.id})">${item.ref}</td>
-            <td style="padding: 2px 0; font-size: 13px;" class="name text-start">${item.name}</td>
-            <td style="paddingpx 0; font-size: 13px;" class="dp">${item.dp}</td>
-            <td style="padding: 2px 0; font-size: 13px;" class="stock">${item.stock}</td>
-            <td style="padding: 2px 0; font-size: 13px;" class="clientprice">${item.clientprice}</td>
-            <td style="padding: 2px 0; font-size: 13px;"><input type="number" class="calculate qty notemptylivraison" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${item.id})" name="qty" value="${item.qty}" style="height:23px; width:100%;"></td>
-            <td style="padding: 2px 0; font-size: 13px;"><input type="number" class="calculate price notemptylivraison" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${item.id})" name="price" value="${item.price}" step=0.01 style="height:23px; width:100%;"></td>
-            <td style="padding: 2px 0; font-size: 13px;"><input type="number" value="${item.remise}" class="calculate remise" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${item.id})" name="remise" style="height:23px; width:100%;"></td>
-            <td style="padding: 2px 0; font-size: 13px;" class="netprice">${item.netprice}</td>
-            <td style="padding: 2px 0; font-size: 13px;" class="total">${item.total}</td>
-            <input type="hidden" name="productid" value="${item.id}">
-
-        </tr>
-        `
-        parentdiv.prepend(tr)
-      }
-      $('.totalbon').text(total)
-      
-      console.log(pdcts)
-
     })
         // fill today's date in .datebon input
         var dateInput = document.querySelector('.datebonbl');
@@ -721,7 +827,7 @@
 
       $('.submitbondevi').on('click', (e)=>{
         parentdiv=$(e.target).parent().parent().parent().parent()
-        if (parentdiv.find('.clientselectbl').val()==null ||parentdiv.find('.clientselectbl').val()=='' || parentdiv.find('.datebonbl').val()=='' ){
+        if (parentdiv.find('.clientselectbl').val()==''){
             parentdiv.find('.data').addClass('border border-danger')
             return
         }
@@ -773,6 +879,7 @@
           })
           let clientid = parentdiv.find('.clientselectbl').val()
           let repid = parentdiv.find('.repsselectsbl').val()
+          let iscontre = parentdiv.find('.iscontreselect').val()
           let datebon = parentdiv.find('.datebonbl').val()
           let transport = parentdiv.find('.transport').val()
           let note = parentdiv.find('.note').val()
@@ -780,6 +887,7 @@
           console.log(products)
           console.log(totalbon)
           console.log('sending')
+          localStorage.setItem('pdctsinbondevi', '[]')
           data={
               'totalbon': totalbon,
               'clientid': clientid,
@@ -793,16 +901,16 @@
           console.log(data)
           console.log(products)
           $.ajax({
-              url: "{% url 'products:createdevi' %}",
+              url: "{% url 'products:addbondevi' %}",
               type: 'POST',
               data: {
-                  'target': '{{target}}',
                   'totalbon': totalbon,
                   'clientid': clientid,
                   'repid':repid,
                   'transport':transport,
                   'datebon': datebon,
                   'note': note,
+                  'iscontre': iscontre,
                   'products': JSON.stringify(products),
                   'csrfmiddlewaretoken': '{{csrf_token}}'
               },
@@ -810,10 +918,8 @@
                 console.log('sent')
                   // remove list in localstorage
                   localStorage.removeItem('pdctsinbondevi')
-                  localStorage.removeItem('bondevi')
-                  localStorage.removeItem('totalbondevi')
                   deletetab('addbondevi')
-                  ajaxpage('addlistbondevi', 'list bl', '/products/listdevi?target={{target}}')
+                  createtab('addlistbondevi', 'list bl', '/products/listdevi')
 
 
               }
@@ -848,9 +954,9 @@
       //                     <option value="depot">Depot</option>
       //                 </select>
       //             </td>
-      //             <td><input type="number" class="form-control calculate qty" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="qty"></td>
-      //             <td><input type="number" class="form-control calculate price" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="price"></td>
-      //             <td><input type="number" class="form-control calculate remise" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="remise"></td>
+      //             <td><input type="number" class="form-control calculate qty" onkeyup="calculate(event)" name="qty"></td>
+      //             <td><input type="number" class="form-control calculate price" onkeyup="calculate(event)" name="price"></td>
+      //             <td><input type="number" class="form-control calculate remise" onkeyup="calculate(event)" name="remise"></td>
       //             <td class="total"></td>
       //             <input type="hidden" name="productid" value="${id}">
       //             <td><button class="btn btn-danger btn-sm" onclick="removefrombon(this)">X</button></td>
@@ -874,8 +980,8 @@
       //         <td>${name}</td>
       //         <td>${stock}</td>
 
-      //         <td><input type="number" class="form-control calculate qty" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="qty"></td>
-      //         <td><input type="number" class="form-control calculate price" onkeyup="calculate(event); updateinlocalstorage(event, 'bondevi', ${id})" name="price"></td>
+      //         <td><input type="number" class="form-control calculate qty" onkeyup="calculate(event)" name="qty"></td>
+      //         <td><input type="number" class="form-control calculate price" onkeyup="calculate(event)" name="price"></td>
       //         <td class="total"></td>
       //         <td><button class="btn btn-danger btn-sm" onclick="removefrombon(this)">X</button></td>
       //     </tr>

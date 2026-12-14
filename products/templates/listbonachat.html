@@ -26,6 +26,9 @@
     <button class="btn btn-success" onclick="getachatfacture()">
       Factures
     </button>
+    <button class="btn btn-danger" onclick="getachatnonregle()">
+      Non reglé
+    </button>
     {% endif %}
     <div class="d-flex flex-column">
       <select name="yearsachat" class="populateyears" onchange="yeardatabachat()">
@@ -186,6 +189,17 @@
   }
   function getachatfacture(){
     $.get('/products/getachatfacture', {
+
+      'year':$('[name="yearsachat"]').val()
+    }, (data)=>{
+      console.log(data)
+      $(".listachattable tbody").html(data.trs)
+      $('.totalbbonachat').text(data.total)
+      $('.totaltvabbonachat').text(data.totaltva)
+    })
+  }
+  function getachatnonregle(){
+    $.get('/products/getachatnonregle', {
 
       'year':$('[name="yearsachat"]').val()
     }, (data)=>{
