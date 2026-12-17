@@ -26,6 +26,17 @@
     //$btns.removeClass('active');
     //$(this).addClass('active');
   }
+  function filtercategories(event, category){
+    let $rows = $('.itemsforlistblresult > tr');
+
+    if (category === '0') {
+        $rows.show();
+        return;
+    }
+
+    $rows.hide();
+    $rows.filter('.productscategory' + category).fadeIn(450);
+  }
   function getitemsforlistbl(event){
     let term=$('.searchitemsforlistbl').val()
     if (term.length>=2){
@@ -41,7 +52,7 @@
         }
         for (i of data.categories){
           $('.categoriesfilter').append(`
-            <div class="tag-badge tag-badge--hot" id='cat${i.id}' onclick="filtercategories(event)" style="font-size:15px;">${i.name}</div>
+            <button class="btn btn-sm btn-success rounded mb-2" id='cat${i.id}' onclick="filtercategories(event, '${i.id}')" style="font-size:20px;">${i.name}</button>
           `)
         }
         $('.itemsforlistblresult').html(data.trs)

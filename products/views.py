@@ -9735,7 +9735,7 @@ def getitemsforlistbl(request):
     unique_brands = set(brands)
     brands = []
     categories = [{'id': category.id, 'name': category.name, 'image':category.image.url if category.image else '/media/default.png'} for category in unique_categories]
-    trs=[f'''<tr class="productsbrand{i.mark.id if i.mark else ''}">
+    trs=[f'''<tr class="productsbrand{i.mark.id if i.mark else ''} productscategory{i.category.id if i.category else ''}" productid={i.id} ondblclick="createtab('product{i.id}', 'Produit {i.ref}', '/products/productdetails/{i.id}')">
     <td><img style="width:50%" src={i.image.url if i.image else ''}></td>
     <td>{i.ref.upper()}</td>
     <td>{i.name.upper()}</td>
@@ -10591,6 +10591,19 @@ def bonlivraisonprint(request, id):
         'reps':Represent.objects.all()
     }
     return render(request, 'bonlivraisonprint.html', ctx)
+
+def deviprint(request, id):
+    order=Devi.objects.get(pk=id)
+    orderitems=DeviItem.objects.filter(devi=order).order_by('product__name')
+    orderitems=list(orderitems)
+    orderitems=[orderitems[i:i+41] for i in range(0, len(orderitems), 41)]
+    ctx={
+        'title':f'Bon devi {order.bon_no}',
+        'order':order,
+        'bon_no':order.bon_no.replace('BL', ''),
+        'orderitems':orderitems,
+    }
+    return render(request, 'deviprint.html', ctx)
 
 def bonavoirprint(request, id):
     order=Avoirclient.objects.get(pk=id)

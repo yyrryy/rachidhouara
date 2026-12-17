@@ -1254,7 +1254,8 @@ a .uil {
         </div>
       </div>
       <div class="row">
-        <div class="col-3 categoriesfilter"></div>
+        <div class="col-3 categoriesfilter d-flex flex-column">
+        </div>
         <div class="col-9">
           <table class="table table-bordered">
             <thead>
@@ -1938,6 +1939,36 @@ a .uil {
        document.body.innerHTML = originalContents;*/
        url = window.location.pathname.split( '/' );[0]
        var myWindow = window.open('http://'+window.location.href.split( '/' )[2]+'/products/bons/bprint/12455t/bonlivraisonprint/'+bonid, '', 'width=900,height=900');
+
+        myWindow.focus();
+
+        myWindow.addEventListener('load', function() {
+      console.log('New window loaded.');
+
+      // Wait for 5 seconds before printing
+      setTimeout(function() {
+        try {
+          myWindow.print();
+          console.log('Print command issued.');
+          myWindow.close();
+          console.log('New window closed.');
+        } catch (e) {
+          console.error('Failed to print and close the window:', e);
+        }
+      }, 1000); // 1000 milliseconds = 1 seconds
+    }, false);
+  }
+  function printdevi(bonid){
+       /*var printContents = document.getElementById(divName).innerHTML;
+       var originalContents = document.body.innerHTML;
+       document.body.innerHTML = printContents;
+       $('.blitems').css({'font-size': '15px','font-family':'serif'})
+       $("table > tbody > tr > td").css({'padding':'5px', 'border-bottom':'0px', 'border-top':'0px'});
+       //  $('body').addClass('d-flex flex-column vh-100 p-3')
+       window.print();
+       document.body.innerHTML = originalContents;*/
+       url = window.location.pathname.split( '/' );[0]
+       var myWindow = window.open('http://'+window.location.href.split( '/' )[2]+'/products/deviprint/'+bonid, '', 'width=900,height=900');
 
         myWindow.focus();
 
@@ -2735,13 +2766,12 @@ function printbonachat(bonid){
       const calculate=(e)=>{
         let target = $(e.target)
         parentdiv=target.parent().parent().parent().parent().parent()
-        console.log('parentdiv in calculate',parentdiv)
         let tr = target.parent().parent()
         let qty = tr.find('.qty').val()
         let price = tr.find('.price').val()
         let remise = tr.find('.remise').val()
         // net price will be prix achat
-        let netprice=(price-(price*remise/100)).toFixed(2)
+        let netprice=price-(price*remise/100)
 
         let total = tr.find('.total')
         // update also net in tr row if it's in row
@@ -2749,7 +2779,7 @@ function printbonachat(bonid){
         if (net.length){
           net.text(netprice)
         }
-        let totalvalue=(netprice*qty)
+        let totalvalue=(Math.trunc(qty*netprice*100)/100)
         total.html(totalvalue)
 
         totals=parentdiv.find('.total')

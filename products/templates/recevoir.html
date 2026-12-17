@@ -223,8 +223,9 @@
 
       pdcts.push(id)
       localStorage.setItem('pdctsinbonachat', JSON.stringify(pdcts))
-      let netp=(addprice.val()-(addprice.val()*addremise.val()/100)).toFixed(2)
+      let netp=addprice.val()-(addprice.val()*addremise.val()/100)
       let addtotal=addqty.val()*netp
+      addtotal=Math.trunc(addtotal * 100) / 100
       let tr = `
       <tr class="itemrow">
           <td style="padding: 2px 0; font-size: 13px;" class="ref" onclick="removelineba(event, id)">${ref}</td>

@@ -4,7 +4,7 @@ from . import views
 urlpatterns = [
     # login to admin path
     # path('brahim', views.brahim, name='brahim'),
-    # path('brahim', views.brahim, name='brahim'),
+    path('deviprint/<int:id>', views.deviprint, name='deviprint'),
     path('listdevis', views.listdevis, name='listdevis'),
     path('getachatnonregle', views.getachatnonregle, name='getachatnonregle'),
     path('configuration', views.configuration, name='configuration'),

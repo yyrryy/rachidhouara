@@ -470,16 +470,20 @@
                    {{i.client.code}}
               </td>
               <td>
-                  <td>
                        {{i.amount|floatformat:'2'|intspace}}<br>
                        <!-- <input type="text" class="d-none updateamountreglbl{{i.id}}"> -->
+                    
                   </td>
+                  <td>
                           {{i.mode}} <br>
                           <!-- <select name="updatemodereglbl{{i.id}}" id=""></select> -->
                      </td>
                      <td>
                          {{i.npiece}} <br>
                          <input type="text" class="d-none updatenpiecereglbl{{i.id}}">
+                        </td>
+                        <td>
+                            {{i.echance|date:"d/m/Y"}} <br>
                         </td>
                         <td class="d-flex justify-content-between">
                            <div class="accordion" id="accordionbons{{i.id}}">
@@ -503,9 +507,7 @@
                            <button class="btn btn-success btn-sm" onclick="updatereglementbl('{{i.id}}')" style="font-size: 12px;
                            height: 19px;">✐</button>
                         </td>
-                        <td>
-                            {{i.echance|date:"d/m/Y"}} <br>
-                        </td>
+                        
                         <td>
                              {{i.date|date:"d/m/Y"}}<br>
                              <input type="date" class="d-none updatetdatereglbl{{i.id}}">

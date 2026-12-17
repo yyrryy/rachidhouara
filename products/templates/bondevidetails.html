@@ -2,96 +2,14 @@
 
 <div class="row">
   <div class="col-3 bg-white rounded">
-    <button class="btn w-100 btn-primary mb-2" onclick="printlivraison('{{order.id}}')">
+    <button class="btn w-100 btn-primary mb-2" onclick="printdevi('{{order.id}}')">
       Imprimer
     </button>
-    {% if order.isfacture %}
-    <button class="btn mt-2 w-100 bg-orange" onclick="degenerer(event, '{{order.id}}', 'bonl{{order.id}}', '/products/bonlivraisondetails/{{order.id}}')">
-      Dégenerer Facture
-    </button>
-    <select name="client" id="" style="width:100%;" class="select2 clientselectchangeinbl form-select notemptylivraison mt-5">
-
-    </select>
-    {% if order.total == 0 %}
-
-    {% endif %}
-    {% else %}
-    {% if order.ispaid %}
-    <p>
-      Bon est reglé
-    </p>
-    {% else %}
-    <button class="btn w-100 btn-success" onclick="createtab('generatefacturetab{{order.id}}', 'Generer Fact.', '/products/generatefacture/{{order.id}}')">
-      Generer Facture
-    </button>
-    <button class="btn w-100 bg-orange text-white mt-2" onclick="createtab('modifierlivraison{{order.id}}', 'Modifier {{bon_no}}', '/products/modifierlivraison/{{order.id}}')">
-      Modifier
-    </button>
-
-
-    {% endif %}
-    {% endif %}
+    
     <button class="btn btn-sm bg-darkblue text-white w-100 mt-2" onclick="hidetettebl()">
       Entette
     </button>
-    <strong class="mt-2">Transport</strong>
-    <div class="d-flex">
-      <input value="{{order.modlvrsn}}">
-      <button onclick="updatetransportbl(event, '{{order.id}}')">+</button>
-    </div>
-    <strong class="mt-2">Note</strong>
-    <div class="d-flex">
-      <input value="{% if order.note %}{{order.note}}{% endif %}">
-      <button onclick="updatenotebl(event, '{{order.id}}')">+</button>
-    </div>
-    <strong class="mt-2">Reprenant</strong>
-    <div class="d-flex">
-      <select>
-        <option value="{{order.salseman.id}}">{{order.salseman.name}}</option>
-        {% for i in reps %}
-        <option value="{{i.id}}">{{i.name}}</option>
-        {% endfor %}
-      </select>
-      <button onclick="updaterepbl(event, '{{order.id}}')">+</button>
-    </div>
-    <div class="mt-2">
-      Contre/normal
-      <select class="updateiscontreselect" name="" onchange="updateiscontrebon(event, '{{order.id}}')">
-          <option value="Simple" {% if order.paymenttype == "Simple" %}selected{%endif%}>Simple</option>
-          <option value="Espece" {% if order.paymenttype == "Espece" %}selected{%endif%}>Espece</option>
-          <option value="Cheque" {% if order.paymenttype == "Cheque" %}selected{%endif%}>Cheque</option>
-          <option value="Traite" {% if order.paymenttype == "Traite" %}selected{%endif%}>Traite</option>
-      </select>
-    </div>
-    <strong>Reglements:</strong>
-    {% for i in reglements %}
-    <table style="border-color: black;" class="table table-bordered mb-2" style="font-size: 12px;">
-      <tr>
-        <td style="background: #e1e7ff;">Date</td>
-        <td>{{i.date|date:"d/m/Y"}}</td>
-      </tr>
-      <tr>
-        <td style="background: #e1e7ff;">Montant</td>
-        <td>{{i.amount|floatformat:2}}</td>
-      </tr>
-
-      <tr>
-        <td style="background: #e1e7ff;">Mode</td>
-        <td>{{i.mode}}</td>
-      </tr>
-      <tr>
-        <td style="background: #e1e7ff;">N° piece</td>
-        <td>{{i.npiece}}</td>
-      </tr>
-      <tr>
-        <td style="background: #e1e7ff;">Echeance</td>
-        <td>{{i.echance|date:"d/m/Y"}}</td>
-      </tr>
-    </table>
-    {% endfor %}
-    {% if order.rest > 0 %}
-    Rest: {{order.rest|floatformat:2}}
-    {% endif %}
+    
   </div>
 
 
