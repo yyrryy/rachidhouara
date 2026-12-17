@@ -46,7 +46,7 @@
                     </select>
                     <div class="row">
                         <div class="col-3" hidden>
-                            <input type="number" class="form-control" placeholder="Devise" name="adddevise">
+                            <input type="number" class="form-control" placeholder="Devise" name="adddevise" value="0">
 
                           </div>
                           <div class="col-3">
@@ -77,33 +77,35 @@
                     </div>
                 </div>
             </div>
-
-          <table class="table table-bordered" style="font-size: 12px;">
-            <thead style="background: rgb(254, 196, 144);">
-                <tr class="p-0">
-                    <td style="width: 5%;">REF</td>
-                    <td style=" width: 65%;" >Article</td>
-                    <td style="width: 5%;">Dernier P.</td>
-                    <td style="width: 5%;">Stock</td>
-                    <td style="width: 5%;">Devise</td>
-                    <td style=" width: 5%;">Quantité</td>
-                    <td style=" width: 5%;">Prix</td>
-                    <td style=" width: 5%;">Remise</td>
-                    <td style=" width: 5%;">Total</td>
-                </tr>
-            </thead>
-            <tbody class="bonachatbody">
-
-            </tbody>
-          </table>
-          <div class="d-flex justify-content-between bg-white" style="position: sticky; bottom: 0;">
-              <button class="btn btn-success submitbon">
-                    Valider
-              </button>
-              <b class="grandtotalbonachat text-danger totalbon">
-                0.00
-              </b>
-          </div>
+            <div class="position-relative" style="height: 60vh; overflow: scroll;">
+              <input type="text" class="form-control mb-2" placeholder="Chercher" onkeyup="searchtable(event, 'bonachattable')">
+              <table class="table table-bordered bonachattable" style="font-size: 12px;">
+                <thead style="background: rgb(254, 196, 144);">
+                    <tr class="p-0">
+                        <td style="width: 5%;">REF</td>
+                        <td style=" width: 65%;" >Article</td>
+                        <td style="width: 5%;">Dernier P.</td>
+                        <td style="width: 5%;">Stock</td>
+                        <td style="width: 5%;">Devise</td>
+                        <td style=" width: 5%;">Quantité</td>
+                        <td style=" width: 5%;">Prix</td>
+                        <td style=" width: 5%;">Remise</td>
+                        <td style=" width: 5%;">Total</td>
+                    </tr>
+                </thead>
+                <tbody class="bonachatbody">
+    
+                </tbody>
+              </table>
+              <div class="d-flex justify-content-between bg-white" style="position: sticky; bottom: 0;">
+                  <button class="btn btn-success submitbon">
+                        Valider
+                  </button>
+                  <b class="grandtotalbonachat text-danger totalbon">
+                    0.00
+                  </b>
+              </div>
+            </div>
         </div>
     </div>
 </div>
@@ -174,10 +176,10 @@
                 pdcts.splice(pdcts.indexOf(id.toString()), 1)
                 localStorage.setItem('pdctsinbonachat', JSON.stringify(pdcts))
                 // update total
-                let totalbon = parseFloat(parentdiv.find('.totalbon').text())
+                let totalbon = parseFloat($('.totalbon').text())
                 let totalrow = parseFloat($(event.target).parent().find('.total').text())
                 let totalbonvalue = (totalbon-totalrow).toFixed(2)
-                parentdiv.find('.totalbon').html(totalbonvalue)
+                $('.totalbon').html(totalbonvalue)
                 // Reset the count
                 clicksinba = 0;
 
@@ -192,14 +194,14 @@
       let target=$(event.target)
       parentdiv=target.parent().parent().parent().parent().parent()
       // this reset the select2 value
-      // parentdiv.find('.resultsholderbonachat').val('').trigger('change')
+      // $('.resultsholderbonachat').val('').trigger('change')
       // ids of products in bon stored in localstorage
-      let bonachatbody = parentdiv.find('.bonachatbody')
-      let addname=parentdiv.find('[name="addname"]')
-      let adddevise=parentdiv.find('[name="adddevise"]')
-      let addqty=parentdiv.find('[name="addqty"]')
-      let addprice=parentdiv.find('[name="addprice"]')
-      let addremise=parentdiv.find('[name="addremise"]')
+      let bonachatbody = $('.bonachatbody')
+      let addname=$('[name="addname"]')
+      let adddevise=$('[name="adddevise"]')
+      let addqty=$('[name="addqty"]')
+      let addprice=$('[name="addprice"]')
+      let addremise=$('[name="addremise"]')
 
       if (addqty.val()=='' || addprice.val()==''){
         alertify.error('Veuillez remplir Qty ou prix')
@@ -249,16 +251,16 @@
       addremise.val('')
       addprice.val('')
       adddevise.val('')
-      totals=parentdiv.find('.total')
-      totalbon=parentdiv.find('.totalbon')
+      totals=$('.total')
+      totalbon=$('.totalbon')
       console.log('totalsn totalbon',totals, totalbon)
       var totalSum = 0;
       totals.each(function() {
           totalSum += parseFloat($(this).text());
       });
       totalbon.text(totalSum.toFixed(2))
-      // parentdiv.find('.resultsholderbonachat').val('').trigger('change')
-      parentdiv.find('.resultsholderbonachat').select2('open')
+      // $('.resultsholderbonachat').val('').trigger('change')
+      $('.resultsholderbonachat').select2('open')
 
       // let selected = $('.resultsholderbonachat').find(':selected')
       // selected.remove()
@@ -274,15 +276,15 @@
         }
         var [ref, name, dp, stock, stockfacture, id, sellprice, remise, netprice, representprice] = $(this).val().split('§');
         let repswithprice=[]
-        let addname=parentdiv.find('input[name="addname"]')
-        // let addprice=parentdiv.find('input[name="addprice"]')
-        // let addremise=parentdiv.find('input[name="addremise"]')
-        // let addqty=parentdiv.find('input[name="addqty"]')
-        parentdiv.find('.addstock').text('Stock: '+stock)
+        let addname=$('input[name="addname"]')
+        // let addprice=$('input[name="addprice"]')
+        // let addremise=$('input[name="addremise"]')
+        // let addqty=$('input[name="addqty"]')
+        $('.addstock').text('Stock: '+stock)
         // addqty.val('')
         // addremise.val(remise)
         addname.val(`${ref} - ${name}`).attr('data', `${ref}§${name}§${dp}§${stock}§${stockfacture}§${id}§${sellprice}§${remise}§${netprice}§${representprice}`)
-        parentdiv.find('.addlastbuyprice').text('Dernier pr.ach. '+dp)
+        $('.addlastbuyprice').text('Dernier pr.ach. '+dp)
 
         // let selected = $(this).find(':selected')
         // selected.remove()
@@ -317,31 +319,31 @@
     $('.submitbon').on('click', (e)=>{
         let parentdiv=$(e.target).parent().parent().parent().parent()
         e.preventDefault()
-        if (parentdiv.find('.supplierselect').val()=='' || parentdiv.find('.nbonachat').val()=='' || parentdiv.find('.datebonachat').val()==''|| parentdiv.find('.mode').val()==""|| parentdiv.find('.datefacture').val()==""){
-            parentdiv.find('.databonachat').css('border', '3px solid red')
+        if ($('.supplierselect').val()=='' || $('.nbonachat').val()=='' || $('.datebonachat').val()==''|| $('.mode').val()==""|| $('.datefacture').val()==""){
+            $('.databonachat').css('border', '3px solid red')
             alertify.error('Veuillez remplir tous les champs obligatoires')
             return
         }
         // empty table
-        if (parentdiv.find('.bonachatbody tr').length==0 ){
-            parentdiv.find('.data').css('border', '3px solid red')
+        if ($('.bonachatbody tr').length==0 ){
+            $('.data').css('border', '3px solid red')
             return
         }
-        var isAnyEmpty = parentdiv.find('.notempty').filter(function() { return $(this).val() == ''; }).length > 0;
+        var isAnyEmpty = $('.notempty').filter(function() { return $(this).val() == ''; }).length > 0;
         if (isAnyEmpty){
-            let emptyInputs = parentdiv.find('.notempty').filter(function() {
+            let emptyInputs = $('.notempty').filter(function() {
                 return !this.value.trim();
             });
 
             // Add a red border to all empty input elements
             alertify.error('Veuillez remplir tous les champs obligatoires')
             emptyInputs.css('border', '2px solid red');
-            parentdiv.find('input.notempty').not(emptyInputs).css('border', '');
+            $('input.notempty').not(emptyInputs).css('border', '');
             return
         }
 
-        parentdiv.find('.submitbtn').addClass('disabled')
-        trs=parentdiv.find('.bonachatbody tr')
+        $('.submitbtn').addClass('disabled')
+        trs=$('.bonachatbody tr')
         let products = []
         trs.each(function(){
             let tr = $(this)
@@ -365,12 +367,12 @@
             }
             products.push(product)
         })
-        let supplierid = parentdiv.find('.supplierselect').val()
-        let nbon = parentdiv.find('.nbonachat').val()
-        let datebon = parentdiv.find('.datebonachat').val()
-        let datefacture = parentdiv.find('.datefacture').val()
-        let mode = parentdiv.find('.mode').val()
-        let totalbon=parseFloat(parentdiv.find('.grandtotalbonachat').text())
+        let supplierid = $('.supplierselect').val()
+        let nbon = $('.nbonachat').val()
+        let datebon = $('.datebonachat').val()
+        let datefacture = $('.datefacture').val()
+        let mode = $('.mode').val()
+        let totalbon=parseFloat($('.grandtotalbonachat').text())
         $('.loadingscreen').removeClass('d-none')
         $.ajax({
             url: "{% url 'products:addsupply' %}",

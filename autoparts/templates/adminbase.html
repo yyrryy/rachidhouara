@@ -1790,6 +1790,27 @@ a .uil {
     <script src="{% static 'js/main.js'%}"></script>
     <script src="{% static 'js/alertify.min.js'%}"></script>
     <script>
+      function searchtable(event, tableid) {
+        const query = $(event.target).val().toLowerCase();
+        const terms = query.split('+');
+
+        $(`.${tableid} tbody tr`).each(function() {
+            const row = $(this);
+            let match = true;
+
+            terms.forEach(term => {
+                if (row.text().toLowerCase().indexOf(term.trim()) === -1) {
+                    match = false;
+                }
+            });
+
+            if (match) {
+                row.removeClass('d-none');
+            } else {
+                row.addClass('d-none');
+            }
+        });
+    }
       function openwindow(id, title, url){
         var myWindow = window.open('http://'+window.location.href.split( '/' )[2]+url, '', 'width=900,height=900');
         myWindow.focus();

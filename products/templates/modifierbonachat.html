@@ -73,8 +73,8 @@ margin: 0;
               </select>
 
             </div>
-            <div class="col-3">
-              <input type="number" class="form-control" placeholder="Devise" name="adddevise">
+            <div class="col-3 d-none">
+              <input type="number" class="form-control" placeholder="Devise" name="adddevise" value="0">
 
             </div>
             <div class="col-3">
@@ -88,11 +88,11 @@ margin: 0;
             <div class="col-3">
               <input type="number" class="form-control" placeholder="Remise" name="addremise">
             </div>
-            <div class="col-12">
-              <input hidden readonly type="text" name="addname" class="form-control">
+            <div class="col-3">
+              <button class="btn btn-success" onclick="addrowupdatebonachat(event, '{{bon.id}}')">Ajouter</button>
             </div>
             <div class="col-12">
-              <button class="btn btn-outline-secondary" onclick="addrowupdatebonachat(event, '{{bon.id}}')">Ajouter</button>
+              <input hidden readonly type="text" name="addname" class="form-control">
             </div>
           </div>
 
@@ -116,11 +116,9 @@ margin: 0;
               </div>
 
           </div>
-          <div class="col-5">
-            <input type="text" class="searchbonachatcreation{{bon.id}}" placeholder="Search..." />
-          </div>
           <div style="height: 30vh; overflow-y: scroll; position: relative;">
-            <table class="table table-bordered text-center bonachatcreation{{bon.id}}" style="font-size: 12px;">
+              <input type="text" class="form-control mb-2" placeholder="Chercher" onkeyup="searchtable(event, 'bonachattable')">
+            <table class="table table-bordered text-center bonachatcreation{{bon.id}} bonachattable" style="font-size: 12px;">
                 <thead style="background: orange; color:#091b27; position: sticky; top:0">
                   <tr>
                       <td style="padding: 2px 0; font-size: 13px; width: 9%;">REF</td>

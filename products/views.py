@@ -789,12 +789,14 @@ def searchref(request):
 
 def addsupply(request):
     supplierid=request.POST.get('supplierid')
+    isfacture= True if request.POST.get('mode')=='facture' else False
+    datebon=request.POST.get('datebon')
+    datefacture=request.POST.get('datefacture')
+    nbon=request.POST.get('nbon')
+    totalbon=request.POST.get('totalbon')
     products=request.POST.get('products')
     datebon=datetime.strptime(request.POST.get('datebon'), '%Y-%m-%d')
     datefacture=datetime.strptime(request.POST.get('datefacture'), '%Y-%m-%d')
-    nbon=request.POST.get('nbon')
-    isfacture= True if request.POST.get('mode')=='facture' else False
-    totalbon=request.POST.get('totalbon')
     tva=0
     if isfacture:
         tva=round(float(totalbon)-(float(totalbon)/1.2), 2)
